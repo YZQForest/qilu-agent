@@ -1,0 +1,227 @@
+/* Studio */
+.studio-tabs {
+  gap: 32px !important;
+  margin: 5px 0 25px;
+}
+.studio-layout {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 26px;
+}
+.studio-controls {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #bfd5a204;
+}
+.studio-controls h3 {
+  font-size: 15px;
+  font-weight: 400;
+  margin: 18px 0 19px;
+}
+.style-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 32px;
+}
+.style-grid button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  background: #ffffff02;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 9px;
+  color: #9ab18c;
+}
+.style-grid button.active {
+  border-color: #b7d09d66;
+  color: #c3d8ac;
+  background: #b7d09d07;
+}
+.style-swatch {
+  display: block;
+  width: 100%;
+  height: 42px;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 30% 90%, #7e9d5480, transparent),
+    linear-gradient(140deg, #33402a, #6c6345);
+  margin-bottom: 2px;
+}
+.swatch-1 {
+  background: linear-gradient(120deg, #c6d3a4, #5d8d70);
+}
+.swatch-2 {
+  background: linear-gradient(140deg, #202723, #b5a175);
+}
+.swatch-3 {
+  background: linear-gradient(120deg, #bcbaaa, #73756a);
+}
+.swatch-4 {
+  background: linear-gradient(140deg, #284a40, #856f4c);
+}
+.swatch-5 {
+  background: radial-gradient(ellipse at bottom right, #87b991, #202f25);
+}
+.studio-controls > .editor-field {
+  margin-top: 20px;
+}
+.studio-controls > .btn {
+  width: 100%;
+  font-size: 10px;
+}
+.studio-controls .editor-field textarea {
+  font-size: 10px;
+}
+.studio-result {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 25px;
+  background: #ffffff02;
+}
+.studio-image {
+  position: relative;
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #16221a;
+}
+.studio-image > img {
+  width: 100%;
+  aspect-ratio: 1.18;
+  object-fit: cover;
+}
+.studio-image:after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, #08140cdc);
+  pointer-events: none;
+}
+.studio-image > span {
+  position: absolute;
+  left: 27px;
+  bottom: 26px;
+  z-index: 1;
+  font-size: 25px;
+  font-family: 'Songti SC', serif;
+  letter-spacing: 0.1em;
+  color: #f1ecda;
+}
+.studio-image small {
+  font: 8px Arial;
+  display: block;
+  margin-top: 12px;
+  letter-spacing: 0.15em;
+  color: #c6ceba;
+}
+.studio-result-footer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.studio-result-footer > span {
+  font-size: 9px;
+  line-height: 1.8;
+  color: #788f6e;
+}
+.studio-result-footer .btn {
+  font-size: 9px;
+  padding: 10px 12px;
+}
+.studio-status {
+  font-size: 10px;
+  line-height: 1.8;
+  color: #adc695;
+  background: #b7d49d08;
+  padding: 14px;
+  border-radius: 5px;
+  margin-top: 17px;
+}
+.studio-text h2 {
+  font-size: 23px;
+  font-weight: 400;
+  margin: 25px 0;
+}
+.text-preview {
+  font-size: 13px;
+  line-height: 2.2;
+  white-space: pre-wrap;
+  max-width: 850px;
+  color: #b6c5a8;
+}
+.video-studio {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 45px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 40px;
+}
+.video-studio h2 {
+  font-size: 35px;
+  line-height: 1.7;
+  font-weight: 400;
+  margin: 25px 0;
+}
+.video-studio > div > p {
+  font-size: 11px;
+  color: #7a9470;
+  line-height: 1.9;
+}
+.video-studio pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 11px/2 monospace;
+  background: #0c150e;
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 7px;
+  color: #a9c096;
+  max-height: 600px;
+  overflow-y: auto;
+}
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.materials-grid article {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 15px;
+}
+.materials-grid img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.materials-grid pre {
+  white-space: pre-wrap;
+  overflow: hidden;
+  height: 190px;
+  font-size: 10px;
+  color: #7d9771;
+}
+.materials-grid strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+.materials-grid small {
+  font-size: 9px;
+  color: #627d58;
+  display: block;
+  margin-top: 7px;
+}

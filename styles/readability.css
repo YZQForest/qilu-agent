@@ -1,0 +1,160 @@
+/* Keep supporting text readable on presentation displays. */
+.workspace-topbar {
+  font-size: 11px;
+}
+.q-nav-button {
+  font-size: 13px !important;
+}
+.nav-caption {
+  font-size: 9px;
+}
+.workspace-welcome > p {
+  font-size: 13px;
+  color: #9eac98;
+}
+.composer textarea {
+  font-size: 14px;
+  color: #d0dac6;
+}
+.composer textarea::placeholder {
+  color: #85957c;
+}
+.workspace-note {
+  font-size: 10px;
+  color: #8a9a80;
+}
+.flow-step strong {
+  font-size: 12px;
+}
+.flow-step small {
+  font-size: 9px;
+}
+.flow-state {
+  font-size: 9px;
+}
+.flow-footnote p {
+  font-size: 11px;
+}
+.page-heading > div > p:last-child {
+  font-size: 12px;
+}
+.platform-choice {
+  font-size: 11px;
+}
+.platform-choice label {
+  font-size: 10px;
+}
+.agent-decide {
+  font-size: 11px;
+}
+.workspace-divider {
+  font-size: 11px;
+}
+.suggestion-grid strong {
+  font-size: 14px;
+}
+.suggestion-grid small {
+  font-size: 10px;
+  color: #869c78;
+}
+.canvas-node strong {
+  font-size: 13px;
+}
+.canvas-node > p {
+  font-size: 10px;
+}
+.node-score {
+  font-size: 9px;
+}
+.campaign-insights > p {
+  font-size: 11px;
+}
+.campaign-insights button strong {
+  font-size: 12px;
+}
+.campaign-insights button p {
+  font-size: 9px;
+}
+.strategy-strip p {
+  font-size: 11px;
+}
+.editor-field > span {
+  font-size: 12px;
+}
+.editor-field input,
+.editor-field textarea {
+  font-size: 13px;
+}
+.dimension-row p {
+  font-size: 11px;
+}
+.dimension-row strong {
+  font-size: 12px;
+}
+.capability-card p {
+  font-size: 11px;
+}
+.capability-card footer {
+  font-size: 9px;
+}
+.routing-card p,
+.privacy-card p {
+  font-size: 12px;
+}
+.case-card p {
+  font-size: 11px;
+}
+.case-card-copy > small {
+  font-size: 10px;
+}
+.transparency-grid p {
+  font-size: 12px;
+}
+.transparency-details dd {
+  font-size: 12px;
+}
+.setting-row p {
+  font-size: 12px;
+}
+.flow-panel .section-label {
+  font-size: 9px;
+}
+.section-label {
+  color: #a3b795;
+}
+.disclaimer {
+  font-size: 10px;
+}
+@media (max-width: 767px) {
+  .workspace-welcome > p {
+    font-size: 11px;
+  }
+  .composer textarea {
+    font-size: 12px;
+  }
+  .flow-step strong {
+    font-size: 10px;
+  }
+  .editor-field input,
+  .editor-field textarea {
+    font-size: 12px;
+  }
+  .case-card p {
+    font-size: 10px;
+  }
+  .capability-card p {
+    font-size: 10px;
+  }
+  .platform-choice label {
+    font-size: 9px;
+  }
+  .dimension-row p {
+    font-size: 10px;
+  }
+  .setting-row p {
+    font-size: 10px;
+  }
+  .transparency-grid p {
+    font-size: 11px;
+  }
+}
