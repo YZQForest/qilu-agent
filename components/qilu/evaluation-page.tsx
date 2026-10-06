@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/qilu/link';
 import { ArrowUpRight } from 'lucide-react';
 import {
   Select,

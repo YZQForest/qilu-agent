@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/qilu/link';
 import { platforms, platformIds } from '@/features/catalog';
 import type { Campaign, PlatformId } from '@/types/domain';
 import { downloadFile } from './shared';

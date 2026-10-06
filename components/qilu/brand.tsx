@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/qilu/link';
 export function Brand() {
   return (
     <Link href="/" className="brand" aria-label="齐鲁农传首页">

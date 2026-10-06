@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/qilu/link';
 import { Check, LoaderCircle, ArrowUpRight, ArrowLeft, Download } from 'lucide-react';
 import { stages, platforms } from '@/features/catalog';
 import type { FlowEvent, PlatformId, Evaluation, Campaign } from '@/types/domain';

@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/qilu/link';
 import { ArrowUpRight, MapPin, ArrowRight } from 'lucide-react';
 import { PageHeading, PlatformBadge } from './shared';
 import { products, platformIds } from '@/features/catalog';

@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/qilu/link';
 import { useState, useSyncExternalStore } from 'react';
 import { ArrowUpRight, ArrowRight, Menu, X } from 'lucide-react';
 import { Brand } from './brand';

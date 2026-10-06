@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/qilu/link';
 import {
   Image as ImageIcon,
   Type,
@@ -18,6 +18,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { PageHeading, downloadFile } from './shared';
 import { useWorkspace } from '@/stores/workspace';
 import { routeCapability } from '@/ai/router';
+import { createContent } from '@/features/content';
 import { generateContent } from '@/agent/orchestrator';
 import { evaluate } from '@/features/evaluation';
 import type { PlatformId } from '@/types/domain';
@@ -94,7 +95,16 @@ export default function StudioPage() {
       setBusy(false);
     }
   }
-  const videoPrompt = `产品：${campaign.product.name}\n15 秒，9:16 竖屏，${style}风格。\nHook：${content.hook}\n分镜：\n${campaign.contents.douyin?.shots.map((s) => `${s.time} ${s.visual}\n旁白：${s.voice}\n镜头运动：${s.camera}`).join('\n\n') || '00–03s 场景提问；03–07s 产品特写；07–12s 使用场景；12–15s 评论互动。'}\nCTA：${content.cta}\n不虚构认证、地理标志、功效或真实用户体验。AI 视频发布前应标识。`;
+  const videoPlatform = ['douyin', 'kuaishou', 'bilibili'].includes(platform) ? platform : 'douyin';
+  const videoContent =
+    campaign.contents[videoPlatform] || createContent(campaign.product, videoPlatform);
+  const videoFormat =
+    videoPlatform === 'bilibili'
+      ? '3 分钟，16:9 横屏'
+      : videoPlatform === 'kuaishou'
+        ? '30 秒，9:16 竖屏'
+        : '15 秒，9:16 竖屏';
+  const videoPrompt = `产品：${campaign.product.name}\n${videoFormat}，${style}风格。\nHook：${videoContent.hook}\n分镜：\n${videoContent.shots.map((s) => `${s.time} ${s.visual}\n旁白：${s.voice}\n镜头运动：${s.camera}`).join('\n\n') || '00–03s 场景提问；03–07s 产品特写；07–12s 使用场景；12–15s 评论互动。'}\nCTA：${videoContent.cta}\n不虚构认证、地理标志、功效或真实用户体验。AI 视频发布前应标识。`;
   return (
     <>
       <PageHeading
@@ -240,14 +250,17 @@ export default function StudioPage() {
               </h2>
               <p>视频服务尚未接入。先把创意、节奏与镜头准备好，再交给视频工具实现。</p>
               <div className="fallback-checks">
-                {['3 秒开场 Hook', '15 秒镜头结构', '旁白与镜头运动', '可导出的完整 Prompt'].map(
-                  (t) => (
-                    <p key={t}>
-                      <Check size={14} />
-                      {t}
-                    </p>
-                  ),
-                )}
+                {[
+                  '具体开场问题',
+                  videoFormat + '镜头结构',
+                  '旁白与镜头运动',
+                  '可导出的完整 Prompt',
+                ].map((t) => (
+                  <p key={t}>
+                    <Check size={14} />
+                    {t}
+                  </p>
+                ))}
               </div>
               <button
                 className="btn primary"

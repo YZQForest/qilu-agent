@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/qilu/link';
 import { ArrowUpRight, Sprout, ShieldCheck, Workflow, UserRound } from 'lucide-react';
 import { PageHeading } from '@/components/qilu/shared';
 import { stages } from '@/features/catalog';

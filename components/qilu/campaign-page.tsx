@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/qilu/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Play, LoaderCircle } from 'lucide-react';
 import { useWorkspace } from '@/stores/workspace';

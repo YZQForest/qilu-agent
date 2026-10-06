@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/qilu/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowUpRight,
