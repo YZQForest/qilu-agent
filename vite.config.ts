@@ -1,5 +1,4 @@
 import vinext from 'vinext';
-import { navigationNamespaceBridge } from './build/vinext-navigation';
 import { defineConfig } from 'vite';
 import hostingConfig from './.openai/hosting.json';
 import { readExecutionProfile } from './scripts/execution-profile.mjs';
