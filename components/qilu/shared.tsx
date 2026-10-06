@@ -48,10 +48,10 @@ export function FlowPanel({ events, busy = false }: { events: FlowEvent[]; busy?
   return (
     <aside className="flow-panel">
       <div className="section-label">
-        <span>AGENT FLOW</span>
-        <span className={busy ? 'live-label' : ''}>{busy ? '● 执行中' : '自主工作流'}</span>
+        <span>创作进度</span>
+        <span className={busy ? 'live-label' : ''}>{busy ? '● 执行中' : '一步步帮你完成'}</span>
       </div>
-      <h3>从理解，到恰当表达</h3>
+      <h3>从产品资料，到可用内容</h3>
       <div className="flow-list">
         {stages.map((stage, index) => {
           const event = events.filter((e) => e.stage === stage.id).at(-1);
@@ -68,7 +68,19 @@ export function FlowPanel({ events, busy = false }: { events: FlowEvent[]; busy?
               </div>
               <div>
                 <strong>{stage.name}</strong>
-                <small>{stage.en}</small>
+                <small>
+                  {
+                    [
+                      '整理名称、产地与卖点',
+                      '确定要做哪些内容',
+                      '按发布平台调整表达',
+                      '准备文案与画面说明',
+                      '检查遗漏与夸大宣传',
+                      '找到需要修改的地方',
+                      '完成后由你确认',
+                    ][index]
+                  }
+                </small>
                 {event && <p>{event.detail}</p>}
               </div>
               <span className="flow-state">
@@ -83,9 +95,9 @@ export function FlowPanel({ events, busy = false }: { events: FlowEvent[]; busy?
         })}
       </div>
       <div className="flow-footnote">
-        <span>人机协作 / HUMAN IN THE LOOP</span>
+        <span>发布前，再核对一次</span>
         <p>
-          Agent 负责适配与优化，
+          AI 帮你写和改，
           <br />
           你负责真实信息与最终发布。
         </p>

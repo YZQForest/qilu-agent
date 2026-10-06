@@ -62,9 +62,9 @@ export default function StudioPage() {
           : result.reason || '创作方案已生成',
       );
       if (result.source === 'fallback') setPrompt(result.text);
-      toast.success(result.source === 'live' ? '图片生成完成' : '完整视觉 Prompt 已就绪');
+      toast.success(result.source === 'live' ? '图片生成完成' : '图片创作说明已准备好');
     } catch {
-      setMessage('图片生成未完成，Prompt 与原始素材已保留，可以重试。');
+      setMessage('图片未生成成功，制作说明与原始素材已保留，可以重试。');
     } finally {
       setBusy(false);
     }
@@ -88,7 +88,7 @@ export default function StudioPage() {
         evaluations: { ...campaign.evaluations, [platform]: evaluate(result.content) },
         mode: result.source === 'live' || campaign.mode !== 'demo' ? 'mixed' : 'demo',
       });
-      toast.success(result.source === 'live' ? '文本已更新到平台工作区' : 'Demo 平台文本已更新');
+      toast.success(result.source === 'live' ? '文本已更新到平台工作区' : '示例文案已更新');
     } catch {
       toast.error('生成失败，请重试');
     } finally {
@@ -104,11 +104,11 @@ export default function StudioPage() {
       : videoPlatform === 'kuaishou'
         ? '30 秒，9:16 竖屏'
         : '15 秒，9:16 竖屏';
-  const videoPrompt = `产品：${campaign.product.name}\n${videoFormat}，${style}风格。\nHook：${videoContent.hook}\n分镜：\n${videoContent.shots.map((s) => `${s.time} ${s.visual}\n旁白：${s.voice}\n镜头运动：${s.camera}`).join('\n\n') || '00–03s 场景提问；03–07s 产品特写；07–12s 使用场景；12–15s 评论互动。'}\nCTA：${videoContent.cta}\n不虚构认证、地理标志、功效或真实用户体验。AI 视频发布前应标识。`;
+  const videoPrompt = `产品：${campaign.product.name}\n${videoFormat}，${style}风格。\n开头吸引人的一句话：${videoContent.hook}\n分镜：\n${videoContent.shots.map((s) => `${s.time} ${s.visual}\n旁白：${s.voice}\n镜头运动：${s.camera}`).join('\n\n') || '00–03s 场景提问；03–07s 产品特写；07–12s 使用场景；12–15s 评论互动。'}\n希望读者下一步做什么：${videoContent.cta}\n不虚构认证、地理标志、功效或真实用户体验。AI 视频发布前应标识。`;
   return (
     <>
       <PageHeading
-        eyebrow="MAKE YOUR IDEAS TANGIBLE."
+        eyebrow="写文案 · 做配图 · 准备视频"
         title="创意工作室"
         description={`为${campaign.product.name}，寻找更合适的视觉与表达。`}
         action={
@@ -121,25 +121,25 @@ export default function StudioPage() {
         <TabsList className="q-tabs studio-tabs" variant="line">
           <TabsTrigger value="text">
             <Type size={15} />
-            文本
+            写文案
           </TabsTrigger>
           <TabsTrigger value="image">
             <ImageIcon size={15} />
-            图片
+            做图片
           </TabsTrigger>
           <TabsTrigger value="video">
             <Video size={15} />
-            视频
+            做视频
           </TabsTrigger>
           <TabsTrigger value="materials">
             <FolderOpen size={15} />
-            产品素材
+            我的素材
           </TabsTrigger>
         </TabsList>
         <TabsContent value="image">
           <div className="studio-layout">
             <section className="studio-controls">
-              <div className="section-label">01 / CHOOSE YOUR DIRECTION</div>
+              <div className="section-label">第一步 · 选一种风格</div>
               <h3>想让好物呈现哪种气质？</h3>
               <div className="style-grid">
                 {styles.map((s, i) => (
@@ -154,9 +154,9 @@ export default function StudioPage() {
                   </button>
                 ))}
               </div>
-              <div className="section-label">02 / REFINE THE DETAILS</div>
+              <div className="section-label">第二步 · 补充你的想法</div>
               <label className="editor-field">
-                <span>告诉 Agent 更多想法</span>
+                <span>这张图想怎么拍、有什么要求？</span>
                 <textarea rows={7} value={prompt} onChange={(e) => setPrompt(e.target.value)} />
               </label>
               <button className="btn primary" disabled={busy} onClick={() => void createImage()}>
@@ -165,15 +165,15 @@ export default function StudioPage() {
                   ? '正在创作…'
                   : connections.some((c) => c.capabilities.includes('IMAGE_GENERATION'))
                     ? '生成图片'
-                    : '生成完整视觉方案'}
+                    : '生成图片创作说明'}
               </button>
               <p className="disclaimer">
-                未连接图片模型时，生成构图、配色与完整 Prompt。不会把示例图当作实时生成结果。
+                未连接图片 AI 时，会给你一份图片制作说明；预览图只是示例。
               </p>
             </section>
             <section className="studio-result">
               <div className="section-label">
-                CREATIVE PREVIEW <span>{image ? '连接服务生成' : 'AI 预制示例 · 非本次生成'}</span>
+                效果预览 <span>{image ? '连接服务生成' : 'AI 预制示例 · 非本次生成'}</span>
               </div>
               <div className="studio-image">
                 {image || campaign.product.id === 'yantai-apple' ? (
@@ -212,7 +212,7 @@ export default function StudioPage() {
                   className="btn secondary"
                 >
                   <Download size={13} />
-                  导出 Prompt
+                  下载创作说明
                 </button>
               </div>
               {image && (
@@ -231,7 +231,7 @@ export default function StudioPage() {
             <div className="button-row">
               <button className="btn primary" disabled={busy} onClick={() => void createText()}>
                 {busy ? <LoaderCircle className="spin" size={14} /> : <Sparkles size={14} />}
-                重新生成适配文本
+                帮我重新写文案
               </button>
               <Link className="btn secondary" href={`/platform/${campaign.id}/${platform}`}>
                 进入平台精细编辑 <ArrowUpRight size={14} />
@@ -254,7 +254,7 @@ export default function StudioPage() {
                   '具体开场问题',
                   videoFormat + '镜头结构',
                   '旁白与镜头运动',
-                  '可导出的完整 Prompt',
+                  '可以下载的制作说明',
                 ].map((t) => (
                   <p key={t}>
                     <Check size={14} />
@@ -270,11 +270,11 @@ export default function StudioPage() {
                     videoPrompt,
                     'text/plain',
                   );
-                  toast.success('完整视频 Prompt 已导出');
+                  toast.success('视频制作说明已下载');
                 }}
               >
                 <Download size={14} />
-                生成视频完整 Prompt
+                下载视频制作说明
               </button>
             </div>
             <pre>{videoPrompt}</pre>

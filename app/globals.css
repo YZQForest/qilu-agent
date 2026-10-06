@@ -10,6 +10,7 @@
 @import '../styles/responsive.css';
 @import '../styles/readability.css';
 @import '../styles/refinement.css';
+@import '../styles/atelier.css';
 @custom-variant dark (&:is(.dark *));
 @theme inline {
   --color-background: var(--bg);

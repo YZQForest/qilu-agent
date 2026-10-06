@@ -26,7 +26,7 @@ export default function SettingsPage() {
     <>
       <PageHeading
         eyebrow="MADE TO FEEL RIGHT."
-        title="偏好设置"
+        title="使用设置"
         description="调整创作体验，管理当前设备上的草稿与连接。"
       />
       <section className="api-settings-callout">
@@ -61,7 +61,7 @@ export default function SettingsPage() {
           <div>
             <strong>本地草稿</strong>
             <p>
-              {campaigns.length} 个项目保存在当前浏览器，不会同步到其他设备。素材与 Key
+              {campaigns.length} 个项目保存在当前浏览器，不会同步到其他设备。素材与模型密钥
               不随草稿导出。
             </p>
           </div>
@@ -103,7 +103,7 @@ export default function SettingsPage() {
         </div>
         <div className="setting-row">
           <div>
-            <strong>会话连接</strong>
+            <strong>当前页面的 AI 连接</strong>
             <p>{connections.length} 个连接。API Key 仅在页面内存中，刷新或关闭页面后清除。</p>
           </div>
           <button

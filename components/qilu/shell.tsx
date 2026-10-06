@@ -27,13 +27,44 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { Brand } from './brand';
+import { RouteMotion } from './route-motion';
 import { WorkspaceProvider, useWorkspace } from '@/stores/workspace';
 const nav = [
-  { href: '/app', title: '智能体工作台', en: 'WORKSPACE', icon: Sparkles },
-  { href: '/studio', title: '创意工作室', en: 'STUDIO', icon: Layers3 },
-  { href: '/evaluation', title: '内容适配检查', en: 'EVALUATION', icon: ScanLine },
-  { href: '/models', title: '模型 API 配置', en: 'MODEL HUB', icon: Orbit },
-  { href: '/cases', title: '齐鲁案例库', en: 'CASE LIBRARY', icon: LayoutGrid },
+  {
+    href: '/app',
+    title: '智能体工作台',
+    en: 'WORKSPACE',
+    icon: Sparkles,
+    help: '介绍产品，生成内容',
+  },
+  {
+    href: '/studio',
+    title: '创意工作室',
+    en: 'STUDIO',
+    icon: Layers3,
+    help: '写文案、做图、准备视频',
+  },
+  {
+    href: '/evaluation',
+    title: '内容检查',
+    en: 'EVALUATION',
+    icon: ScanLine,
+    help: '看看哪里还需要改',
+  },
+  {
+    href: '/models',
+    title: '模型 API 配置',
+    en: 'MODEL HUB',
+    icon: Orbit,
+    help: '连接自己的 AI 服务',
+  },
+  {
+    href: '/cases',
+    title: '齐鲁案例库',
+    en: 'CASE LIBRARY',
+    icon: LayoutGrid,
+    help: '跟着例子体验一次',
+  },
 ];
 function Navigation() {
   const path = usePathname();
@@ -58,7 +89,10 @@ function Navigation() {
               <SidebarMenuButton asChild isActive={path === item.href} className="q-nav-button">
                 <Link href={item.href}>
                   <item.icon size={17} />
-                  <span>{item.title}</span>
+                  <span>
+                    {item.title}
+                    <small className="nav-help">{item.help}</small>
+                  </span>
                   {path === item.href && <i />}
                 </Link>
               </SidebarMenuButton>
@@ -123,10 +157,11 @@ function WorkspaceFrame({ children }: { children: React.ReactNode }) {
       : path.startsWith('/campaign')
         ? '传播项目'
         : path === '/settings'
-          ? '偏好设置'
+          ? '使用设置'
           : 'AI 使用透明度');
   return (
     <>
+      <RouteMotion />
       <Navigation />
       <div className="workspace-main">
         <header className="workspace-topbar">
@@ -146,7 +181,7 @@ function WorkspaceFrame({ children }: { children: React.ReactNode }) {
               <Orbit size={14} /> 配置模型 API
             </Link>
             <Link href="/transparency" className="prototype-tag">
-              RESEARCH PREVIEW <ArrowUpRight size={11} />
+              使用说明 <ArrowUpRight size={11} />
             </Link>
           </div>
         </header>

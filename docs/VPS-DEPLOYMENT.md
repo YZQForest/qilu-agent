@@ -6,10 +6,10 @@
 
 - 桌面源码：`/Users/yzq/Desktop/ai 素养大赛 web/qilu-agent`；服务器源码：`/opt/qilu-agent/source`。两处使用相同 Git 提交，并核对全部受版本控制文件的 SHA-256。
 - Debian 13，沿用既有 Docker、Nginx 和 Cloudflare Tunnel。HTTPS 由现有隧道入口提供，未占用既有 443 服务。
-- 当前镜像 `qilu-agent:20261006-harvest-3`，容器 `qilu-agent`。只绑定 `127.0.0.1:3100`，通过 Nginx 80 端口提供页面。
+- 当前镜像 `qilu-agent:20261006-atelier`，容器 `qilu-agent`。只绑定 `127.0.0.1:3100`，通过 Nginx 80 端口提供页面。
 - Compose：`/opt/qilu-agent/compose.yaml`。非 root、只读根目录、自动重启、健康检查、192 MB 内存与 0.5 CPU 上限。
 - Nginx 配置：`/etc/nginx/sites-available/qilu-agent`。仅信任本机隧道传来的 HTTPS 协议信息，使模型代理正确校验 HTTPS Origin；直连 HTTP 不被标记为 HTTPS。
-- 修改前的 Compose、Nginx 与运行状态保存在 `/opt/qilu-agent/backups`。旧镜像 `qilu-agent:20261006-final` 和 `qilu-agent:20261006-02` 保留用于回退。
+- 修改前的 Compose、Nginx 与运行状态保存在 `/opt/qilu-agent/backups`。旧镜像 `qilu-agent:20261006-harvest-3`、`qilu-agent:20261006-final` 和 `qilu-agent:20261006-02` 保留用于回退。
 - 未修改原 443、8080、8081、8082、8090 服务配置，未重启旧容器、sing-box 或 filebrowser。Nginx 通过配置检查后平滑 reload。
 
 ## 构建与更新
@@ -36,7 +36,7 @@ docker stats --no-stream qilu-agent
 nginx -t
 ```
 
-需要回退时，将 Compose 的 image 恢复为 `qilu-agent:20261006-final`，再执行 `docker compose -f /opt/qilu-agent/compose.yaml up -d`，核对健康状态。不要停止整台服务器或其他 Compose 项目。Nginx 的 HTTPS 协议转发修复可以保留；完整撤销配置时使用本轮备份并先执行 `nginx -t`。
+需要回退时，将 Compose 的 image 恢复为 `qilu-agent:20261006-harvest-3`，再执行 `docker compose -f /opt/qilu-agent/compose.yaml up -d`，核对健康状态。不要停止整台服务器或其他 Compose 项目。Nginx 的 HTTPS 协议转发修复可以保留；完整撤销配置时使用本轮备份并先执行 `nginx -t`。
 
 ## 实际验收
 

@@ -87,7 +87,7 @@ export default function WorkspacePage() {
   }
   async function start(override?: PlatformId[]) {
     if (!brief.trim()) {
-      setError('请先告诉 Agent 你想推广的产品。');
+      setError('请先填写你想介绍的产品。');
       return;
     }
     if (busy) return;
@@ -141,16 +141,28 @@ export default function WorkspacePage() {
       <section className="agent-center">
         <div className="workspace-welcome">
           <div className="eyebrow">
-            <span className="status-dot" /> YOUR NEXT GOOD STORY STARTS HERE
+            <span className="status-dot" /> 你的下一份好内容，从这里开始
           </div>
           <h1>
             今天想让什么产品
             <br />
             被更多人<span>看见？</span>
           </h1>
-          <p>带来一份齐鲁好物，剩下的交给你的传播智能体。</p>
+          <p>介绍产品、选择发布平台，就能生成一份可修改的内容。</p>
+        </div>
+        <div className="workspace-start-guide">
+          <span>
+            <b>1</b> 介绍产品
+          </span>
+          <span>
+            <b>2</b> 选发布平台
+          </span>
+          <span>
+            <b>3</b> 修改、下载内容
+          </span>
         </div>
         <div className={'composer ' + (busy ? 'is-working' : '')}>
+          <span className="composer-hint">写下产品名称、卖点，以及你想介绍给谁。</span>
           <label className="sr-only" htmlFor="brief">
             产品传播需求
           </label>
@@ -203,8 +215,8 @@ export default function WorkspacePage() {
                 取消任务
               </button>
             ) : (
-              <button className="send-button" aria-label="开始适配" onClick={() => void start()}>
-                <ArrowUpRight size={19} />
+              <button className="send-button" aria-label="开始创作" onClick={() => void start()}>
+                开始创作 <ArrowUpRight size={17} />
               </button>
             )}
           </div>
@@ -215,7 +227,7 @@ export default function WorkspacePage() {
           </div>
         )}
         <div className="platform-choice">
-          <span>目标平台</span>
+          <span>想发到哪里？（可多选）</span>
           <div>
             {platformIds.map((id) => (
               <label key={id} className={selected.includes(id) ? 'selected' : ''}>
@@ -240,7 +252,7 @@ export default function WorkspacePage() {
             setSuggest(true);
           }}
         >
-          <Sparkles size={14} /> 我不确定，让 Agent 决定 <ArrowRight size={13} />
+          <Sparkles size={14} /> 不知道选哪个？帮我推荐 <ArrowRight size={13} />
         </button>
         <div className="workspace-divider">
           <span>或者，从一份齐鲁好物开始</span>
@@ -271,8 +283,8 @@ export default function WorkspacePage() {
           <Sparkles size={13} />
           <span>
             {connections.length
-              ? '已连接模型将按能力参与任务，失败时自动使用示例降级。'
-              : '当前为 Demo Mode：本地规则与示例内容驱动，不代表真实模型调用。'}
+              ? '已连接 AI，将使用你的产品资料创作。服务暂不可用时会明确提示。'
+              : '尚未连接 AI：现在可体验示例内容。连接自己的模型后，才能生成真实 AI 内容。'}
           </span>
         </div>
       </section>
@@ -284,8 +296,8 @@ export default function WorkspacePage() {
           </DialogTitle>
           <DialogDescription>
             {connections.length
-              ? '当前建议由本地规划规则生成；执行时使用已连接的生成模型。'
-              : 'Demo · 以下是本地规则给出的平台建议，可一键执行。'}
+              ? '根据你的描述推荐发布平台。开始创作后会使用已连接的 AI。'
+              : '示例建议：根据你的描述，推荐以下发布平台。'}
           </DialogDescription>
           <div className="plan-summary">
             <p>

@@ -43,7 +43,7 @@ export default function ModelsPage() {
   const [baseUrl, setBaseUrl] = useState('https://api.deepseek.com');
   const [model, setModel] = useState('deepseek-flash');
   const [timeout, setTimeoutValue] = useState(60);
-  const [priority, setPriority] = useState(1);
+  const [priority, set调用顺序] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const ready = capabilities.filter((c) =>
@@ -131,30 +131,30 @@ export default function ModelsPage() {
   return (
     <>
       <PageHeading
-        eyebrow="YOUR AI, CONNECTED."
+        eyebrow="让 AI 帮你写文案、做图片"
         title="模型 API 配置"
-        description="按需连接你的 AI 服务。复杂的模型调度，交给 Agent。"
+        description="有自己的 AI 账号吗？填入服务商提供的密钥，就能用于写文案、做图片。"
       />
       <div className="model-banner">
         <span className="model-orbit">
           <Orbit size={48} strokeWidth={1} />
         </span>
         <div>
-          <span className="section-label">CAPABILITY FIRST, PROVIDER AGNOSTIC</span>
+          <span className="section-label">连接一次，创作时直接使用</span>
           <h2>
             <strong>{ready}</strong> / 5 项 AI 能力已就绪
           </h2>
           <p>
             {ready
-              ? '已连接服务只保留在当前页面内存，刷新后需要重新连接。'
-              : '尚未连接真实模型。你仍然可以完整体验 Demo 与创作 Prompt。'}
+              ? '连接只在当前页面有效，刷新后需要重新填写密钥。'
+              : '尚未连接 AI。你可以先试用示例文案和图片制作说明。'}
           </p>
         </div>
         <span className="demo-tag">{ready ? 'LIVE CAPABILITIES' : 'DEMO AVAILABLE'}</span>
       </div>
       <section className="api-settings-callout">
         <div>
-          <span className="section-label">YOUR API, YOUR MODELS</span>
+          <span className="section-label">使用你自己的 AI 账号</span>
           <h2>连接你正在使用的模型</h2>
           <p>
             支持 DeepSeek 与兼容接口。填写 API Key、服务地址和模型 ID；连接检测会发出一次真实请求。
@@ -183,7 +183,7 @@ export default function ModelsPage() {
                       已连接
                     </>
                   ) : cap.id === 'VIDEO_GENERATION' ? (
-                    'Prompt 降级'
+                    '提供制作说明'
                   ) : (
                     '待连接'
                   )}
@@ -208,22 +208,22 @@ export default function ModelsPage() {
       <div className="model-lower">
         <section className="routing-card">
           <div className="section-label">
-            CAPABILITY ROUTER <span>异构能力路由</span>
+            <span>多个服务怎么选？</span>
           </div>
-          <h3>你提需求，Agent 找到合适的能力。</h3>
+          <h3>你选服务，我们按顺序尝试。</h3>
           <div className="routing-diagram">
-            <span>Agent 任务</span>
+            <span>你的创作需求</span>
             <ArrowUpRight size={16} />
-            <span>能力匹配</span>
+            <span>选择可用 AI</span>
             <ArrowUpRight size={16} />
-            <span>优先服务</span>
+            <span>先用这个服务</span>
             <ArrowDown size={16} />
-            <span>备用服务</span>
+            <span>不可用时换一个</span>
             <ArrowDown size={16} />
-            <strong>安全降级 · 完整 Prompt</strong>
+            <strong>没有可用服务时，提供制作说明</strong>
           </div>
           <p>
-            只调度已通过实际请求检测的连接；按优先级尝试，超时或失败自动转向下一服务。未接入的媒体能力保留创作方案。
+            只使用检测成功的连接。第一个服务不可用时，尝试备用服务；都不可用时会清楚提示，并保留制作说明。
           </p>
         </section>
         <section className="privacy-card">
@@ -284,20 +284,23 @@ export default function ModelsPage() {
           </DialogTitle>
           <DialogDescription>
             {capability === 'VIDEO_GENERATION'
-              ? '当前版本暂未接入视频生成服务；可导出脚本、分镜、旁白与完整 Prompt。'
+              ? '当前版本暂未接入视频生成服务；可导出台词、镜头画面、旁白和制作说明。'
               : '选择你已有的服务，输入 Key 后检测。不会将 Key 持久化保存。'}
           </DialogDescription>
           {capability === 'VIDEO_GENERATION' ? (
             <>
               <div className="fallback-checks">
-                {['15 秒视频创意', '前 3 秒 Hook', '逐镜分镜与镜头运动', '旁白与 Video Prompt'].map(
-                  (t) => (
-                    <p key={t}>
-                      <Check size={15} />
-                      {t}
-                    </p>
-                  ),
-                )}
+                {[
+                  '15 秒视频创意',
+                  '开头 3 秒吸引人的内容',
+                  '逐镜分镜与镜头运动',
+                  '旁白与视频制作说明',
+                ].map((t) => (
+                  <p key={t}>
+                    <Check size={15} />
+                    {t}
+                  </p>
+                ))}
               </div>
               <button
                 className="btn primary"
@@ -306,7 +309,7 @@ export default function ModelsPage() {
                   router.push('/studio?tab=video');
                 }}
               >
-                先使用脚本与 Prompt <ArrowUpRight size={14} />
+                先准备台词与制作说明 <ArrowUpRight size={14} />
               </button>
             </>
           ) : (
@@ -337,7 +340,7 @@ export default function ModelsPage() {
                 </button>
               </div>
               <label className="model-input">
-                API Key
+                API Key（服务商提供的密钥）
                 <input
                   type="password"
                   value={key}
@@ -353,7 +356,7 @@ export default function ModelsPage() {
               {advanced && (
                 <div className="advanced-fields">
                   <label className="model-input">
-                    服务地址 · Base URL
+                    服务地址（Base URL）
                     <input
                       value={baseUrl}
                       onChange={(e) => setBaseUrl(e.target.value)}
@@ -362,7 +365,7 @@ export default function ModelsPage() {
                     />
                   </label>
                   <label className="model-input">
-                    模型名称 · Model ID
+                    模型名称（Model ID）
                     <input
                       value={model}
                       onChange={(e) => setModel(e.target.value)}
@@ -371,7 +374,7 @@ export default function ModelsPage() {
                   </label>
                   <div className="two-col">
                     <label className="model-input">
-                      Timeout（秒）
+                      最长等待时间（秒）
                       <input
                         type="number"
                         min={10}
@@ -381,10 +384,10 @@ export default function ModelsPage() {
                       />
                     </label>
                     <div>
-                      <label className="model-input">Priority</label>
+                      <label className="model-input">调用顺序</label>
                       <Select
                         value={String(priority)}
-                        onValueChange={(v) => setPriority(Number(v))}
+                        onValueChange={(v) => set调用顺序(Number(v))}
                       >
                         <SelectTrigger>
                           <SelectValue />
@@ -392,7 +395,7 @@ export default function ModelsPage() {
                         <SelectContent>
                           {[1, 2, 3].map((v) => (
                             <SelectItem key={v} value={String(v)}>
-                              {v === 1 ? '1 · 优先' : `${v} · 备用`}
+                              {v === 1 ? '1 · 先使用' : `${v} · 备用`}
                             </SelectItem>
                           ))}
                         </SelectContent>

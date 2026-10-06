@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/sonner';
 import './globals.css';
-import { RouteMotion } from '@/components/qilu/route-motion';
 import { Preferences } from '@/components/qilu/preferences';
 export const metadata: Metadata = {
   title: '齐鲁农传 Agent · 让齐鲁好物被看见',
@@ -11,12 +10,11 @@ export const metadata: Metadata = {
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-CN" className="dark">
+    <html lang="zh-CN">
       <body>
         <Preferences />
-        <RouteMotion />
         {children}
-        <Toaster theme="dark" position="bottom-right" />
+        <Toaster theme="light" position="bottom-right" />
       </body>
     </html>
   );

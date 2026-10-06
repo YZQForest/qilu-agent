@@ -1,5 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import { requestNavigationMotion } from '@/stores/navigation-motion';
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 
 // Direct router access avoids the pinned Vinext Link's broken production
@@ -33,6 +34,8 @@ const Link = forwardRef<HTMLAnchorElement, ComponentPropsWithoutRef<'a'>>(functi
         const destination = new URL(href, window.location.href);
         if (destination.origin !== window.location.origin) return;
         event.preventDefault();
+        if (destination.pathname !== window.location.pathname)
+          requestNavigationMotion(destination.pathname);
         router.push(destination.pathname + destination.search + destination.hash);
       }}
     />

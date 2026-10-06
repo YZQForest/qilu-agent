@@ -146,7 +146,7 @@ export default function PlatformPage({
             {info.name} <span>{info.format}</span>
           </h1>
           <p>
-            {campaign.product.name} · {campaign.mode === 'demo' ? 'Demo 示例内容' : 'AI 辅助内容'} ·
+            {campaign.product.name} · {campaign.mode === 'demo' ? '示例内容' : 'AI 辅助内容'} ·
             自动保存至本设备
           </p>
         </div>
@@ -316,7 +316,7 @@ export default function PlatformPage({
                   />
                 ) : null}
                 <Editor
-                  label="CTA · 行动引导"
+                  label="希望读者下一步做什么"
                   value={content.cta}
                   onChange={(v) => update({ cta: v })}
                 />
@@ -334,21 +334,21 @@ export default function PlatformPage({
             <TabsContent value="visual">
               <div className="visual-plan">
                 <div className="section-label">
-                  CREATIVE DIRECTION <span>能力感知 · 智能降级</span>
+                  CREATIVE DIRECTION <span>根据已连接的 AI 生成，未连接时提供制作说明</span>
                 </div>
                 {['douyin', 'kuaishou', 'bilibili'].includes(id) ? (
                   <div className="video-placeholder">
                     <Video size={36} />
                     <h3>画面未生成，创意已就绪。</h3>
-                    <p>提供本平台脚本与视频 Prompt，可导出后交给视频工具制作。</p>
+                    <p>先准备台词、画面与拍摄步骤，下载后可交给视频工具或拍摄人员。</p>
                     <button
                       className="btn primary"
                       onClick={() => {
                         downloadFile('video-prompt.txt', videoPrompt, 'text/plain');
-                        toast.success('完整视频 Prompt 已导出');
+                        toast.success('视频制作说明已下载');
                       }}
                     >
-                      生成视频完整 Prompt <ArrowUpRight size={14} />
+                      下载视频制作说明 <ArrowUpRight size={14} />
                     </button>
                   </div>
                 ) : (
@@ -368,12 +368,12 @@ export default function PlatformPage({
                 )}
                 {['douyin', 'kuaishou', 'bilibili'].includes(id) ? (
                   <div className="editor-field">
-                    <span>视频创作 Prompt · 随脚本同步</span>
-                    <textarea readOnly aria-label="视频创作 Prompt" value={videoPrompt} rows={12} />
+                    <span>视频制作说明 · 和脚本一起更新</span>
+                    <textarea readOnly aria-label="视频制作说明" value={videoPrompt} rows={12} />
                   </div>
                 ) : (
                   <Editor
-                    label="图片创作 Prompt"
+                    label="图片制作说明"
                     value={content.imagePrompt}
                     onChange={(v) => update({ imagePrompt: v })}
                     large
@@ -388,7 +388,7 @@ export default function PlatformPage({
                     前往创意工作室
                   </Link>
                   <Link href="/models" className="btn secondary">
-                    添加媒体能力 <ArrowUpRight size={13} />
+                    连接图片或视频 AI <ArrowUpRight size={13} />
                   </Link>
                 </div>
               </div>
@@ -455,25 +455,25 @@ export default function PlatformPage({
             <ScoreOrb score={evaluation.score} />
             <p>
               {evaluation.score < 85
-                ? '还有提升空间，让 Agent 再想一步。'
-                : '达到原型适配目标，仍需人工审核。'}
+                ? '还可以改得更好，试试自动修改。'
+                : '文字结构比较完整，发布前请核对真实资料。'}
             </p>
             <button className="btn primary" disabled={busy} onClick={() => void optimize()}>
               {busy ? <LoaderCircle className="spin" size={14} /> : <Sparkles size={14} />}{' '}
-              {busy ? '正在自主优化…' : 'Agent 自主优化'}
+              {busy ? '正在修改…' : '帮我改得更好'}
             </button>
             <button className="text-link" onClick={() => setHistoryOpen(true)}>
               查看优化过程 →
             </button>
           </div>
           <button className="prompt-link" onClick={() => setPromptOpen(true)}>
-            查看图片 Prompt <ArrowUpRight size={13} />
+            查看图片制作说明 <ArrowUpRight size={13} />
           </button>
         </aside>
       </div>
       <Dialog open={promptOpen} onOpenChange={setPromptOpen}>
         <DialogContent className="q-dialog">
-          <DialogTitle>视觉创作 Prompt</DialogTitle>
+          <DialogTitle>图片制作说明</DialogTitle>
           <DialogDescription>未连接图片模型时，使用此方案继续制作。</DialogDescription>
           <p className="prompt-box">{content.imagePrompt}</p>
           <Link
@@ -487,7 +487,7 @@ export default function PlatformPage({
       </Dialog>
       <Dialog open={historyOpen} onOpenChange={setHistoryOpen}>
         <DialogContent className="q-dialog history-dialog">
-          <DialogTitle>Reflection · 每次优化都有依据</DialogTitle>
+          <DialogTitle>修改记录 · 看看改了哪里</DialogTitle>
           <DialogDescription>
             评分由相同规则重新计算，不保证每次提升。历史保存在本设备。
           </DialogDescription>
@@ -518,7 +518,7 @@ export default function PlatformPage({
           ) : (
             <div className="empty-history">
               <RefreshCw size={25} />
-              <p>还没有优化记录。点击“Agent 自主优化”开始。</p>
+              <p>还没有修改记录，点击“帮我改得更好”试试。</p>
             </div>
           )}
         </DialogContent>

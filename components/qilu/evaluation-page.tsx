@@ -31,7 +31,7 @@ export default function EvaluationPage() {
       <PageHeading
         eyebrow="CONTENT REVIEW"
         title="这份内容，还需要改什么？"
-        description="内容适配检查：按平台结构、场景与事实说明检查文本，给出可执行建议。"
+        description="检查文案是否完整、有没有夸大承诺，并告诉你下一步怎么改。"
         action={
           <Select value={campaignId} onValueChange={setCampaignId}>
             <SelectTrigger className="q-select" aria-label="选择检查项目">
@@ -88,7 +88,7 @@ export default function EvaluationPage() {
           </h2>
           <p>本检查不预测传播表现；高分也不代表资料真实或商品质量合格。</p>
           <Link className="btn primary" href={`/platform/${campaign.id}/${active}`}>
-            进入编辑与事实复核 <ArrowUpRight size={14} />
+            去修改内容、核对资料 <ArrowUpRight size={14} />
           </Link>
         </div>
       </section>
@@ -116,7 +116,7 @@ export default function EvaluationPage() {
       <details className="review-method">
         <summary>查看七项检查依据与评分方法</summary>
         <p className="method-note">
-          固定规则的辅助检查，权重合计 100%。视觉只检查 Prompt
+          固定规则的辅助检查，权重合计 100%。图片部分只检查制作说明
           文本；用户匹配只检查场景词。不是研究验证的传播指数。
         </p>
         <div className="dimension-table">

@@ -99,20 +99,20 @@ export const platforms: Record<
 };
 export const platformIds = Object.keys(platforms) as PlatformId[];
 export const stages: Array<{ id: Stage; name: string; en: string }> = [
-  { id: 'understand', name: '产品与任务理解', en: 'Understand' },
-  { id: 'plan', name: '自主任务规划', en: 'Plan' },
-  { id: 'adapt', name: '平台传播适配', en: 'Adapt' },
-  { id: 'generate', name: '多模态内容生成', en: 'Generate' },
-  { id: 'evaluate', name: '内容适配检查', en: 'Evaluate' },
-  { id: 'reflect', name: 'Agent 自主反思', en: 'Reflect' },
-  { id: 'optimize', name: '内容自动优化', en: 'Optimize' },
+  { id: 'understand', name: '了解你的产品', en: 'Understand' },
+  { id: 'plan', name: '安排创作步骤', en: 'Plan' },
+  { id: 'adapt', name: '按平台调整内容', en: 'Adapt' },
+  { id: 'generate', name: '准备文案与素材', en: 'Generate' },
+  { id: 'evaluate', name: '检查内容是否完整', en: 'Evaluate' },
+  { id: 'reflect', name: '找到需要改进的地方', en: 'Reflect' },
+  { id: 'optimize', name: '完善这份内容', en: 'Optimize' },
 ];
 export const capabilities: Array<{ id: Capability; name: string; description: string }> = [
-  { id: 'REASONING', name: '深度推理', description: '理解传播目标，规划执行路径' },
-  { id: 'TEXT_GENERATION', name: '文本生成', description: '让每个平台拥有自己的表达' },
-  { id: 'VISION_UNDERSTANDING', name: '视觉理解', description: '读取产品照片中的可见信息' },
-  { id: 'IMAGE_GENERATION', name: '图片生成', description: '将视觉创意转化为传播素材' },
-  { id: 'VIDEO_GENERATION', name: '视频生成', description: '将脚本转化为动态画面' },
+  { id: 'REASONING', name: '理解和规划', description: '读懂产品资料，安排创作步骤' },
+  { id: 'TEXT_GENERATION', name: '写文案', description: '生成适合不同平台的产品介绍' },
+  { id: 'VISION_UNDERSTANDING', name: '看懂照片', description: '识别图片里能看到的产品信息' },
+  { id: 'IMAGE_GENERATION', name: '做图片', description: '根据你的制作说明生成配图' },
+  { id: 'VIDEO_GENERATION', name: '做视频', description: '当前可准备台词、镜头与制作说明' },
 ];
 export function getProduct(id: string) {
   return products.find((p) => p.id === id);

@@ -28,7 +28,7 @@ export function ShandongMap({
       {cities.map((city) => (
         <path
           key={city.id}
-          className={'city-boundary' + (city.id === selected ? ' selected' : '')}
+          className={'city-boundary' + (!decorative && city.id === selected ? ' selected' : '')}
           d={city.path}
           role={decorative ? undefined : 'button'}
           tabIndex={decorative ? undefined : 0}
