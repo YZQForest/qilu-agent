@@ -438,7 +438,7 @@ export default function PlatformPage({
               <div className="phone-copy">
                 <small>
                   {['douyin', 'kuaishou', 'bilibili'].includes(id)
-                    ? '00:00 / 00:15 · 脚本预览'
+                    ? `00:00 / ${id === 'bilibili' ? '03:00' : id === 'kuaishou' ? '00:30' : '00:15'} · 脚本预览`
                     : 'AI 示例素材'}
                 </small>
                 <strong>{content.title}</strong>
@@ -476,7 +476,11 @@ export default function PlatformPage({
           <DialogTitle>视觉创作 Prompt</DialogTitle>
           <DialogDescription>未连接图片模型时，使用此方案继续制作。</DialogDescription>
           <p className="prompt-box">{content.imagePrompt}</p>
-          <Link href={'/studio?campaign=' + campaignId + '&platform=' + id} className="btn primary">
+          <Link
+            onClick={() => setPromptOpen(false)}
+            href={'/studio?campaign=' + campaignId + '&platform=' + id}
+            className="btn primary"
+          >
             修改风格 / 生成图片 <ArrowUpRight size={14} />
           </Link>
         </DialogContent>

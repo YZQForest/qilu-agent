@@ -120,7 +120,7 @@ function WorkspaceFrame({ children }: { children: React.ReactNode }) {
     (path.startsWith('/platform')
       ? '平台内容工作区'
       : path.startsWith('/campaign')
-        ? '传播适配画布'
+        ? '传播项目'
         : path === '/settings'
           ? '偏好设置'
           : 'AI 使用透明度');

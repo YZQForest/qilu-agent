@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
+import { readMotion } from '@/stores/preferences';
 import { ShandongMap } from './shandong-map';
 export function Opening() {
   const [visible, setVisible] = useState(false);
@@ -16,13 +17,16 @@ export function Opening() {
     if (
       seen ||
       matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      document.documentElement.dataset.reduceMotion === 'true' ||
+      readMotion() ||
       (lowPower && lowPower <= 2)
     )
       return;
     // A client-only first-visit effect; no body scroll or pointer lock is used.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setVisible(true);
+  }, []);
+  useEffect(() => {
+    if (!visible) return;
     const timer = window.setTimeout(finish, 3900);
     const key = (event: KeyboardEvent) => {
       if (event.key === 'Escape') finish();
@@ -32,7 +36,7 @@ export function Opening() {
       clearTimeout(timer);
       window.removeEventListener('keydown', key);
     };
-  }, [finish]);
+  }, [finish, visible]);
   if (!visible) return null;
   return (
     <div className="opening" data-testid="opening">

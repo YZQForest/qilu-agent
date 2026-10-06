@@ -9,7 +9,7 @@ export default function CasesPage() {
       <PageHeading
         eyebrow="LOCAL ROOTS. NEW POSSIBILITIES."
         title="齐鲁风物，各有表达。"
-        description="从一份地方好物出发，体验四种平台语言。以下均为 Demo 示例，非真实市场研究。"
+        description="从一份地方好物出发，体验六种平台结构。以下均为 Demo 示例，非真实市场研究。"
       />
       <Link href="/campaign/yantai-apple" className="featured-case">
         <div className="featured-image">
