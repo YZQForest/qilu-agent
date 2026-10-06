@@ -184,7 +184,7 @@ export default function Home() {
         </div>
         <div className="platform-ledger">
           {platformIds.map((id, i) => (
-            <Link className="platform-ledger-row" key={id} href="/app">
+            <Link className="platform-ledger-row" key={id} href={'/app?platform=' + id}>
               <span className="ledger-index">0{i + 1}</span>
               <span className="ledger-brand" style={{ color: platforms[id].color }}>
                 {platforms[id].short}

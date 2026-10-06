@@ -6,7 +6,7 @@
 
 - 桌面源码：`/Users/yzq/Desktop/ai 素养大赛 web/qilu-agent`；服务器源码：`/opt/qilu-agent/source`。两处使用相同 Git 提交，并核对全部受版本控制文件的 SHA-256。
 - Debian 13，沿用既有 Docker、Nginx 和 Cloudflare Tunnel。HTTPS 由现有隧道入口提供，未占用既有 443 服务。
-- 当前镜像 `qilu-agent:20261006-harvest`，容器 `qilu-agent`。只绑定 `127.0.0.1:3100`，通过 Nginx 80 端口提供页面。
+- 当前镜像 `qilu-agent:20261006-harvest-3`，容器 `qilu-agent`。只绑定 `127.0.0.1:3100`，通过 Nginx 80 端口提供页面。
 - Compose：`/opt/qilu-agent/compose.yaml`。非 root、只读根目录、自动重启、健康检查、192 MB 内存与 0.5 CPU 上限。
 - Nginx 配置：`/etc/nginx/sites-available/qilu-agent`。仅信任本机隧道传来的 HTTPS 协议信息，使模型代理正确校验 HTTPS Origin；直连 HTTP 不被标记为 HTTPS。
 - 修改前的 Compose、Nginx 与运行状态保存在 `/opt/qilu-agent/backups`。旧镜像 `qilu-agent:20261006-final` 和 `qilu-agent:20261006-02` 保留用于回退。

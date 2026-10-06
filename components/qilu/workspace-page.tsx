@@ -52,7 +52,6 @@ export default function WorkspacePage() {
     }
     if (city) {
       // Populate a user-selected city after the client URL is available.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setBrief(`为山东${city}的农产品整理传播内容，请补充产品名称与真实资料。`);
     }
   }, []);
