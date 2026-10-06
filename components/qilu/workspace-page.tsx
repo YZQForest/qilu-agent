@@ -42,7 +42,14 @@ export default function WorkspacePage() {
   const fileRef = useRef<HTMLInputElement>(null);
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
-    const city = new URL(window.location.href).searchParams.get('city');
+    const parameters = new URL(window.location.href).searchParams;
+    const city = parameters.get('city');
+    const platform = parameters.get('platform');
+    if (platform && platformIds.includes(platform as PlatformId)) {
+      // Apply only supported platform links from the homepage matrix.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSelected([platform as PlatformId]);
+    }
     if (city) {
       // Populate a user-selected city after the client URL is available.
       // eslint-disable-next-line react-hooks/set-state-in-effect
