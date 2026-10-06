@@ -129,13 +129,16 @@ export default function PlatformPage({
       setBusy(false);
     }
   }
-  const videoPrompt = `15 秒竖屏视频，9:16。${content.body}\n${content.shots.map((s) => `${s.time}：${s.visual}；镜头：${s.camera}；旁白：${s.voice}`).join('\n')}\n行动引导：${content.cta}\n不添加虚构认证或广告承诺，生成后标注 AI 创作。`;
+  const videoFormat =
+    id === 'bilibili'
+      ? '3 分钟横屏视频，16:9'
+      : id === 'kuaishou'
+        ? '30 秒竖屏视频，9:16'
+        : '15 秒竖屏视频，9:16';
+  const videoPrompt = `${videoFormat}。${content.body}\n${content.shots.map((s) => `${s.time}：${s.visual}；镜头：${s.camera}；旁白：${s.voice}`).join('\n')}\n行动引导：${content.cta}\n不添加虚构认证或广告承诺，生成后标注 AI 创作。`;
   return (
     <>
-      <BackLink
-        href={'/campaign/' + campaignId}
-        label={campaign.product.name + ' / 传播适配画布'}
-      />
+      <BackLink href={'/campaign/' + campaignId} label={campaign.product.name + ' / 传播项目'} />
       <div className="platform-heading">
         <PlatformBadge platform={id} large />
         <div>
@@ -189,30 +192,34 @@ export default function PlatformPage({
           <Tabs defaultValue="content">
             <TabsList className="q-tabs" variant="line">
               <TabsTrigger value="content">
-                {id === 'douyin' ? '脚本与分镜' : '内容编辑'}
+                {['douyin', 'kuaishou', 'bilibili'].includes(id) ? '脚本与分镜' : '内容编辑'}
               </TabsTrigger>
               <TabsTrigger value="visual">
-                {id === 'douyin' ? '视频创作方案' : '视觉创作方案'}
+                {['douyin', 'kuaishou', 'bilibili'].includes(id) ? '视频创作方案' : '视觉创作方案'}
               </TabsTrigger>
               <TabsTrigger value="facts">事实复核</TabsTrigger>
             </TabsList>
             <TabsContent value="content">
               <div className="editor-panel">
                 <div className="section-label">
-                  <span>{id === 'douyin' ? 'SCRIPT & STORYBOARD' : 'CONTENT EDITOR'}</span>
+                  <span>
+                    {['douyin', 'kuaishou', 'bilibili'].includes(id)
+                      ? 'SCRIPT & STORYBOARD'
+                      : 'CONTENT EDITOR'}
+                  </span>
                   <span>
                     <Check size={11} className="inline-icon" />
                     即时保存
                   </span>
                 </div>
                 <Editor
-                  label={id === 'commerce' ? '商品标题' : '标题'}
+                  label={id === 'taobao' ? '商品标题' : '标题'}
                   value={content.title}
                   onChange={(v) => update({ title: v })}
                 />
-                {id === 'douyin' && (
+                {['douyin', 'kuaishou', 'bilibili'].includes(id) && (
                   <Editor
-                    label="前 3 秒 Hook"
+                    label="开场问题"
                     value={content.hook}
                     onChange={(v) => update({ hook: v })}
                   />
@@ -221,20 +228,25 @@ export default function PlatformPage({
                   label={
                     id === 'wechat'
                       ? '品牌故事与长文'
-                      : id === 'commerce'
+                      : id === 'taobao'
                         ? '卖点 / 参数 / 信任信息'
-                        : id === 'douyin'
+                        : ['douyin', 'kuaishou', 'bilibili'].includes(id)
                           ? '视频创意'
-                          : '笔记正文'
+                          : '话题正文'
                   }
                   value={content.body}
                   onChange={(v) => update({ body: v })}
                   large
                 />
-                {id === 'douyin' ? (
+                {['douyin', 'kuaishou', 'bilibili'].includes(id) ? (
                   <div className="shot-editor">
                     <div className="section-label">
-                      15s TIMELINE <span>{content.shots.length} 个镜头</span>
+                      {id === 'bilibili'
+                        ? '3 分钟分镜'
+                        : id === 'kuaishou'
+                          ? '30 秒分镜'
+                          : '15 秒分镜'}{' '}
+                      <span>{content.shots.length} 个镜头</span>
                     </div>
                     {content.shots.map((shot, i) => (
                       <div className="shot-card" key={i}>
@@ -289,7 +301,7 @@ export default function PlatformPage({
                       + 添加镜头
                     </button>
                   </div>
-                ) : id === 'xiaohongshu' ? (
+                ) : id === 'weibo' ? (
                   <Editor
                     label="Hashtag · 用逗号分隔"
                     value={content.tags.join(', ')}
@@ -324,11 +336,11 @@ export default function PlatformPage({
                 <div className="section-label">
                   CREATIVE DIRECTION <span>能力感知 · 智能降级</span>
                 </div>
-                {id === 'douyin' ? (
+                {['douyin', 'kuaishou', 'bilibili'].includes(id) ? (
                   <div className="video-placeholder">
                     <Video size={36} />
                     <h3>画面未生成，创意已就绪。</h3>
-                    <p>当前版本提供完整 15 秒脚本与视频 Prompt，供视频工具继续制作。</p>
+                    <p>提供本平台脚本与视频 Prompt，可导出后交给视频工具制作。</p>
                     <button
                       className="btn primary"
                       onClick={() => {
@@ -354,7 +366,7 @@ export default function PlatformPage({
                     <span>AI 示例图片 · 非真实产品实拍</span>
                   </div>
                 )}
-                {id === 'douyin' ? (
+                {['douyin', 'kuaishou', 'bilibili'].includes(id) ? (
                   <div className="editor-field">
                     <span>视频创作 Prompt · 随脚本同步</span>
                     <textarea readOnly aria-label="视频创作 Prompt" value={videoPrompt} rows={12} />
@@ -424,9 +436,17 @@ export default function PlatformPage({
                 </div>
               )}
               <div className="phone-copy">
-                <small>{id === 'douyin' ? '00:00 / 00:15 · 脚本预览' : 'AI 示例素材'}</small>
+                <small>
+                  {['douyin', 'kuaishou', 'bilibili'].includes(id)
+                    ? '00:00 / 00:15 · 脚本预览'
+                    : 'AI 示例素材'}
+                </small>
                 <strong>{content.title}</strong>
-                <p>{id === 'douyin' ? content.hook : content.body.slice(0, 110)}</p>
+                <p>
+                  {['douyin', 'kuaishou', 'bilibili'].includes(id)
+                    ? content.hook
+                    : content.body.slice(0, 110)}
+                </p>
                 <span>{content.tags.map((t) => '#' + t).join(' ')}</span>
               </div>
             </div>
@@ -476,7 +496,7 @@ export default function PlatformPage({
                     <strong>{rev.beforeScore}</strong>
                     <span>→</span>
                     <strong>{rev.afterScore}</strong>
-                    <small>PAI</small>
+                    <small>内容适配检查</small>
                   </div>
                   <p>{rev.reason}</p>
                   <div className="before-after">

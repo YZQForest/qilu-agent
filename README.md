@@ -28,15 +28,15 @@ npm start
 
 ## 演示路径
 
-1. 首页 → 体验示例 → 烟台苹果。
+1. 首页 → 看烟台苹果案例。
 2. 传播画布 → 运行 Agent 演示：观察七阶段状态变化。
-3. 进入小红书 → 编辑文案、查看 PAI 和优化记录。
+3. 进入微博 → 编辑话题正文、查看内容适配检查和优化记录。
 4. 切换抖音 → 查看 Hook、时间轴、分镜、旁白与镜头运动。
-5. PAI 评价 → 查看七维分数、依据、权重及建议。
+5. 内容适配检查 → 先查看主要优势、风险与建议，按需展开七项依据。
 6. 创意工作室 → 图片创作方案、视频完整 Prompt、产品素材。
 7. AI 能力中心 → 连接自己的模型，或继续使用 Demo。
 
-首页、工作台、画布、四个平台工作区、创意工作室、评价、模型中心、案例库、设置、透明度均使用真实路由。五个预设案例均可打开、编辑、优化和导出。
+首页、工作台、项目、六个平台工作区、创意工作室、评价、模型中心、案例库、设置、透明度均使用真实路由。五个预设案例均可打开、编辑、优化和导出。
 
 ## 结构
 
@@ -50,14 +50,14 @@ components/ui/             随 starter 提供的无障碍 UI primitives
 agent/orchestrator.ts      七阶段调度、输出校验与优化记录
 ai/router.ts               能力匹配、优先级、备用与降级
 ai/providers/adapters.ts   统一适配器；文本、视觉、图片请求
-features/                  产品目录、平台内容模板、PAI 评价
+features/                  产品目录、平台内容模板、内容适配检查 评价
 stores/                    会话状态、本地草稿、用户偏好
 types/domain.ts           领域类型
 tests/core.test.ts        核心逻辑与代理验证
 docs/                     验收、接口与限制说明
 ```
 
-技术栈：React 19、TypeScript、Next App Router 兼容的 Vinext/Vite、Tailwind 4、Radix/shadcn、Lucide、Zod。无需重型 3D 引擎；粒子地图使用 Canvas，图表使用 SVG，动效使用 CSS，支持减少动态效果。地图为抽象山东意象，不作为行政地图。
+技术栈：React 19、TypeScript、Next App Router 兼容的 Vinext/Vite、Tailwind 4、Radix/shadcn、Lucide、Zod。无需重型 3D 引擎；地图使用 DataV GeoAtlas 山东十六市 GeoJSON 与同源 SVG 投影；城市位置使用数据中的中心坐标。边界简化用于展示，不作为导航或测绘依据。动效使用 CSS，首次会话开场 3.9 秒，可跳过；支持减少动态效果。统计仅来自本设备草稿，没有平台流量数据。
 
 ## Agent 与能力路由
 
@@ -66,7 +66,7 @@ Understand → Plan → Adapt → Generate → Evaluate → Reflect → Optimize
 - 本地规则从需求中提取预置产品并建议平台；自定义产品不会强行改成烟台苹果。
 - 明确选择的平台优先；普通用户可一键采用规则建议。
 - 连接真实文本模型后逐平台生成独立 JSON；Zod 校验结构与平台。
-- 每个平台用相同 PAI 规则评价；低于 85 分时执行一轮优化并重新评价，保留前后版本。不保证分数一定提高，不无限循环。
+- 每个平台用相同 内容适配检查 规则评价；低于 85 分时执行一轮优化并重新评价，保留前后版本。不保证分数一定提高，不无限循环。
 - Router 只选择用户已连接并检测的能力，按 priority 排序；失败尝试备用连接，然后返回明确标记的示例或 Prompt。
 - Demo 中短暂的阶段展示用于演示可见执行过程，不代表大模型推理或实时市场研究。
 
@@ -84,7 +84,7 @@ Understand → Plan → Adapt → Generate → Evaluate → Reflect → Optimize
 ## 数据与真实性
 
 - 产品事实与市场背景均明确为示例/待核实，不编造检测、认证、糖度、销量或转化率。
-- PAI 是规则原型：七维加权分数，无统计验证，不是行业标准或传播效果预测。视觉只评 Prompt 完整性，受众只评场景词；不等于图像质量或真实受众研究。
+- 内容适配检查 是规则原型：七维加权分数，无统计验证，不是行业标准或传播效果预测。视觉只评 Prompt 完整性，受众只评场景词；不等于图像质量或真实受众研究。
 - 草稿最多 25 项保存在本设备 localStorage。可编辑、导出、清除；不跨设备同步。存储被禁止或额度耗尽会提示内存降级。
 - 图片 / TXT / Markdown 附件（每个 3MB，最多 6 个）存于会话内存。原始 PDF、Word 解析未实现，可粘贴其正文。图像只有连接视觉能力时才解析；未配置则明确提示。
 - 生成用到的文本材料可能保存在项目 brief，用户可在设置清除。
@@ -94,3 +94,11 @@ Understand → Plan → Adapt → Generate → Evaluate → Reflect → Optimize
 ## 当前真实限制
 
 未核验赛事 PDF；真实 Key 调用、端到端图片生成尚待用户配置验证；无视频服务、账号体系、云端数据库、跨设备同步、真实平台发布、市场检索或完整事实检测。兼容服务受 CORS 和协议差异限制。性能未做真实低端设备与 60 FPS 基准测试。详细测试结果见 `docs/ACCEPTANCE.md`。
+
+## 用户服务器部署
+
+当前主访问入口为 https://sereinyyzz.online ，由现有 Cloudflare Tunnel 连接服务器。SSH 使用用户已配置的 `ssh serein`。源码为 `/opt/qilu-agent/source`，与桌面仓库通过 Git 提交同步；不改动其他 Docker 服务和隧道配置。
+
+Node VPS 构建使用 `node scripts/package-vps.mjs`，输出 `.vps-release` 与压缩包。镜像内包含 Node SSR 服务，不能作为纯静态网站部署。Compose 文件在服务器 `/opt/qilu-agent/compose.yaml`，发布前备份并保留上一镜像。验收与部署记录见 `docs/ACCEPTANCE.md`。
+
+升级迁移原草稿保留在 v1 存储，当前六平台草稿写入 v2；设置中的“导出旧版备份”可取回完整旧版文字。新平台使用新结构，不把旧平台内容冒充为已经适配。

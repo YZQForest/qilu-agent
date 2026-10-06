@@ -16,6 +16,7 @@ import {
 import { PageHeading, downloadFile } from './shared';
 import { useWorkspace } from '@/stores/workspace';
 import { toast } from 'sonner';
+import { exportLegacyDrafts } from '@/stores/drafts';
 import { Download, ShieldCheck, Trash2 } from 'lucide-react';
 export default function SettingsPage() {
   const { campaigns, clearDrafts, connections, setConnections } = useWorkspace();
@@ -32,7 +33,7 @@ export default function SettingsPage() {
         <div className="setting-row">
           <div>
             <strong>减少动态效果</strong>
-            <p>关闭粒子与流动动画；系统“减少动态效果”偏好始终优先。</p>
+            <p>关闭开场与流动动画；系统“减少动态效果”偏好始终优先。</p>
           </div>
           <Switch
             checked={reduced}
@@ -63,6 +64,27 @@ export default function SettingsPage() {
           >
             <Download size={14} />
             导出项目
+          </button>
+        </div>
+        <div className="setting-row">
+          <div>
+            <strong>升级前草稿备份</strong>
+            <p>保留原版本的完整文字记录。已停用平台的旧文案不会覆盖新的平台模板。</p>
+          </div>
+          <button
+            className="btn secondary"
+            onClick={() => {
+              const archive = exportLegacyDrafts();
+              if (!archive) {
+                toast.info('本设备没有升级前草稿');
+                return;
+              }
+              downloadFile('qilu-legacy-drafts.json', archive, 'application/json');
+              toast.success('已导出升级前原始草稿');
+            }}
+          >
+            <Download size={14} />
+            导出旧版备份
           </button>
         </div>
         <div className="setting-row">

@@ -13,7 +13,7 @@ import { understandBrief, recommendPlatforms, platforms } from '@/features/catal
 import { createContent } from '@/features/content';
 import { evaluate } from '@/features/evaluation';
 const contentSchema = z.object({
-  platform: z.enum(['xiaohongshu', 'douyin', 'wechat', 'commerce']),
+  platform: z.enum(['douyin', 'kuaishou', 'wechat', 'weibo', 'bilibili', 'taobao']),
   title: z.string().min(1).max(200),
   body: z.string().min(10).max(16000),
   hook: z.string().max(300),
@@ -112,7 +112,7 @@ export async function runAgent(options: {
       {
         capability: 'REASONING',
         signal,
-        prompt: `规划农产品跨平台适配任务。用户需求：${brief}。已识别产品：${product.name}。候选平台：xiaohongshu, douyin, wechat, commerce。严格返回 JSON {"platforms":["xiaohongshu","douyin"],"direction":"简短传播方向"}。不虚构事实。`,
+        prompt: `规划农产品跨平台适配任务。用户需求：${brief}。已识别产品：${product.name}。候选平台：douyin, kuaishou, wechat, weibo, bilibili, taobao。严格返回 JSON {"platforms":["douyin","wechat"],"direction":"简短传播方向"}。不虚构事实。`,
       },
       connections,
       () =>
@@ -125,9 +125,9 @@ export async function runAgent(options: {
       const plan = z
         .object({
           platforms: z
-            .array(z.enum(['xiaohongshu', 'douyin', 'wechat', 'commerce']))
+            .array(z.enum(['douyin', 'kuaishou', 'wechat', 'weibo', 'bilibili', 'taobao']))
             .min(1)
-            .max(4),
+            .max(6),
           direction: z.string().max(1000),
         })
         .parse(JSON.parse(result.text.replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '')));
@@ -187,7 +187,7 @@ export async function runAgent(options: {
       ? `${live} 份模型内容；${fallback} 份示例降级`
       : '示例初稿已生成；图片与视频提供完整 Prompt',
   );
-  await step('evaluate', '按 7 个可解释维度计算 PAI');
+  await step('evaluate', '按 7 个可解释维度检查内容适配情况');
   for (const platform of selected)
     campaign.evaluations[platform] = evaluate(campaign.contents[platform]!);
   emit('evaluate', 'completed', '完成内容规则评分，非市场效果预测');
@@ -223,7 +223,7 @@ export async function runAgent(options: {
   return campaign;
 }
 export function createDemoCampaign(product: Product): Campaign {
-  const ids: PlatformId[] = ['xiaohongshu', 'douyin', 'wechat', 'commerce'];
+  const ids: PlatformId[] = ['douyin', 'kuaishou', 'wechat', 'weibo', 'bilibili', 'taobao'];
   const contents: Campaign['contents'] = {};
   const evaluations: Campaign['evaluations'] = {};
   const revisions: Campaign['revisions'] = {};

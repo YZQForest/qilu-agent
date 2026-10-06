@@ -1,6 +1,10 @@
 import type { Campaign } from '@/types/domain';
 import { z } from 'zod';
-const ids = z.enum(['xiaohongshu', 'douyin', 'wechat', 'commerce']);
+import { platformIds } from '@/features/catalog';
+import { createContent } from '@/features/content';
+import { evaluate } from '@/features/evaluation';
+import type { PlatformId } from '@/types/domain';
+const ids = z.enum(['douyin', 'kuaishou', 'wechat', 'weibo', 'bilibili', 'taobao']);
 const content = z.object({
   platform: ids,
   title: z.string(),
@@ -56,6 +60,38 @@ const campaignSchema = z.object({
   createdAt: z.string(),
   reviewed: z.boolean(),
 });
+const STORAGE_KEY = 'qilu-drafts-v2';
+const LEGACY_KEY = 'qilu-drafts-v1';
+// Only this compatibility boundary knows retired platform identifiers.
+// The v1 storage is left intact so original edits can be exported as an archive.
+const legacyIds: Record<string, PlatformId> = { xiaohongshu: 'weibo', commerce: 'taobao' };
+export function normalizeDraft(input: unknown): Campaign | undefined {
+  const raw = input as Campaign;
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.platforms)) return;
+  const mapped = [
+    ...new Set(raw.platforms.map((p) => legacyIds[p] || p).filter((p) => platformIds.includes(p))),
+  ];
+  if (!mapped.length || !raw.product) return;
+  const next = {
+    ...raw,
+    platforms: mapped,
+    contents: {} as Campaign['contents'],
+    evaluations: {} as Campaign['evaluations'],
+    revisions: {} as Campaign['revisions'],
+  };
+  try {
+    for (const id of mapped) {
+      const parsed = content.safeParse(raw.contents?.[id]);
+      next.contents[id] = parsed.success ? parsed.data : createContent(raw.product, id, true);
+      next.evaluations[id] = evaluate(next.contents[id]!);
+      next.revisions[id] = raw.revisions?.[id] || [];
+    }
+    const parsed = campaignSchema.safeParse(next);
+    return parsed.success ? next : undefined;
+  } catch {
+    return;
+  }
+}
 const EMPTY: Campaign[] = [];
 let cache: Campaign[] = EMPTY;
 let hydrated = false;
@@ -73,15 +109,14 @@ export function readDrafts() {
   if (!hydrated && typeof window !== 'undefined') {
     hydrated = true;
     try {
-      const data = JSON.parse(localStorage.getItem('qilu-drafts-v1') || '[]');
-      if (Array.isArray(data)) {
+      const data = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY) || '[]',
+      );
+      if (Array.isArray(data))
         cache = data
-          .filter((item) => {
-            const parsed = campaignSchema.safeParse(item);
-            return parsed.success && parsed.data.platforms.every((p) => parsed.data.contents[p]);
-          })
-          .slice(0, 25) as Campaign[];
-      }
+          .map(normalizeDraft)
+          .filter((item): item is Campaign => !!item)
+          .slice(0, 25);
     } catch {
       cache = EMPTY;
     }
@@ -92,19 +127,26 @@ export function writeDraft(campaign: Campaign) {
   cache = [campaign, ...readDrafts().filter((c) => c.id !== campaign.id)].slice(0, 25);
   let persisted = true;
   try {
-    localStorage.setItem('qilu-drafts-v1', JSON.stringify(cache));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cache));
   } catch {
     persisted = false;
   }
   listeners.forEach((listener) => listener());
   return persisted;
 }
+export function exportLegacyDrafts() {
+  try {
+    return localStorage.getItem(LEGACY_KEY);
+  } catch {
+    return null;
+  }
+}
 export function removeDrafts() {
   cache = [];
   try {
-    localStorage.removeItem('qilu-drafts-v1');
+    localStorage.setItem(STORAGE_KEY, '[]');
   } catch {
-    /* Still clear this page's in-memory drafts. */
+    /* Memory still clears. */
   }
   listeners.forEach((listener) => listener());
 }

@@ -9,6 +9,7 @@
 @import '../styles/cases.css';
 @import '../styles/responsive.css';
 @import '../styles/readability.css';
+@import '../styles/refinement.css';
 @custom-variant dark (&:is(.dark *));
 @theme inline {
   --color-background: var(--bg);

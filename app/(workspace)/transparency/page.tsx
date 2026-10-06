@@ -20,7 +20,7 @@ export default function Transparency() {
         <p>
           本项目聚焦山东特色农产品的跨平台传播适配，服务合作社、中小农业企业与区域农业品牌。它是可交互的传播工具原型，不生成完整营销策划，也不自动发布内容。
         </p>
-        <span className="demo-tag">赛道三方向 · 官方通知正文尚待核验</span>
+        <span className="demo-tag">创作工具原型 · 内容发布由用户确认</span>
       </div>
       <div className="transparency-grid">
         <article>
@@ -43,7 +43,7 @@ export default function Transparency() {
           <ShieldCheck />
           <h3>哪些结论不能被保证</h3>
           <p>
-            PAI
+            内容适配检查
             为七维加权规则原型，未经过行业或学术验证。分数不等于传播效果，不预测销量；仅检查预设文本模式，可能漏检事实或夸大表达。
           </p>
         </article>
@@ -87,10 +87,10 @@ export default function Transparency() {
             API Key
             仅保留在页面内存，不写入数据库与应用日志。本地草稿保存在浏览器，可在设置中导出与清除。照片和原始文字附件只保留于本次会话；已用于生成的文字可能保留在项目需求中。
           </dd>
-          <dt>比赛题意核验</dt>
+          <dt>地图与统计来源</dt>
           <dd>
-            实现依据用户提供的赛道三要求：具体业务痛点、明确场景、可交互验证与智能化能力。当前未收到赛事通知
-            PDF，不能确认官方通知全文或其他提交要求。
+            山东十六市地图依据 DataV GeoAtlas 的行政区划 GeoJSON
+            投影，城市位置来自数据中心坐标；边界做展示简化，不用于导航或测绘。连线表示案例地域关联，不是交易或传播流向。创作统计仅计算当前设备保存的内容份数，没有接入平台流量接口。
           </dd>
           <dt>接口文档</dt>
           <dd>

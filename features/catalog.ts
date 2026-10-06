@@ -54,33 +54,47 @@ export const platforms: Record<
   PlatformId,
   { name: string; short: string; color: string; format: string; focus: string }
 > = {
-  xiaohongshu: {
-    name: '小红书',
-    short: '红',
-    color: '#de8d98',
-    format: '生活方式 · 图文笔记',
-    focus: '真实场景 / 轻分享 / 收藏',
-  },
   douyin: {
     name: '抖音',
     short: '抖',
-    color: '#85cbd0',
-    format: '15 秒 · 竖屏短视频',
-    focus: '3 秒 Hook / 镜头节奏 / 互动',
+    color: '#78cbd0',
+    format: '15 秒竖屏短视频',
+    focus: '前三秒情境 / 快节奏镜头 / 评论互动',
+  },
+  kuaishou: {
+    name: '快手',
+    short: '快',
+    color: '#ef8c53',
+    format: '30 秒产地记录',
+    focus: '生产者出镜 / 实拍过程 / 信任关系',
   },
   wechat: {
-    name: '微信公众号',
+    name: '微信',
     short: '微',
-    color: '#98c797',
-    format: '品牌故事 · 深度长文',
-    focus: '地域叙事 / 信息依据 / 信任',
+    color: '#91b994',
+    format: '公众号故事 + 私域分享',
+    focus: '产地依据 / 读者信任 / 社群沟通',
   },
-  commerce: {
-    name: '电商平台',
-    short: '商',
-    color: '#d3b98a',
-    format: '商品详情 · 转化表达',
-    focus: '核心卖点 / 参数 / 购买指引',
+  weibo: {
+    name: '微博',
+    short: '博',
+    color: '#d97161',
+    format: '话题短文与讨论',
+    focus: '明确话题 / 信息核实 / 公开讨论',
+  },
+  bilibili: {
+    name: 'Bilibili',
+    short: 'B',
+    color: '#83b9cc',
+    format: '3 分钟知识视频',
+    focus: '问题拆解 / 过程解释 / 章节组织',
+  },
+  taobao: {
+    name: '淘宝',
+    short: '淘',
+    color: '#e58a48',
+    format: '商品标题与详情',
+    focus: '搜索需求 / 规格证据 / 下单决策',
   },
 };
 export const platformIds = Object.keys(platforms) as PlatformId[];
@@ -89,7 +103,7 @@ export const stages: Array<{ id: Stage; name: string; en: string }> = [
   { id: 'plan', name: '自主任务规划', en: 'Plan' },
   { id: 'adapt', name: '平台传播适配', en: 'Adapt' },
   { id: 'generate', name: '多模态内容生成', en: 'Generate' },
-  { id: 'evaluate', name: 'PAI 适配度评价', en: 'Evaluate' },
+  { id: 'evaluate', name: '内容适配检查', en: 'Evaluate' },
   { id: 'reflect', name: 'Agent 自主反思', en: 'Reflect' },
   { id: 'optimize', name: '内容自动优化', en: 'Optimize' },
 ];
@@ -127,11 +141,11 @@ export function recommendPlatforms(brief: string): PlatformId[] {
     (id) =>
       brief.includes(platforms[id].name) ||
       (id === 'wechat' && brief.includes('公众号')) ||
-      (id === 'commerce' && brief.includes('电商')),
+      (id === 'taobao' && brief.includes('电商')),
   );
   return explicit.length
     ? explicit
     : brief.includes('礼赠')
-      ? ['wechat', 'commerce']
-      : ['xiaohongshu', 'douyin'];
+      ? ['wechat', 'taobao']
+      : ['douyin', 'wechat'];
 }

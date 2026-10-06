@@ -41,6 +41,14 @@ export default function WorkspacePage() {
   const controller = useRef<AbortController | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   useEffect(() => () => controller.current?.abort(), []);
+  useEffect(() => {
+    const city = new URL(window.location.href).searchParams.get('city');
+    if (city) {
+      // Populate a user-selected city after the client URL is available.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setBrief(`为山东${city}的农产品整理传播内容，请补充产品名称与真实资料。`);
+    }
+  }, []);
   async function upload(files: FileList | null) {
     if (!files) return;
     const next: Material[] = [];

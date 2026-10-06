@@ -1,0 +1,402 @@
+:root {
+  --bg: #131916;
+  --surface: #19211c;
+  --surface-raised: #212c23;
+  --text: #eeeee2;
+  --muted: #a1afa3;
+  --mint: #d8bb8d;
+  --emerald: #91b297;
+  --gold: #c9af80;
+  --radius: 5px;
+  --glass: #1b251e;
+  --blur: 0px;
+  --shadow: none;
+  --motion: 180ms;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.55;
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.canvas-grid,
+.canvas-lines,
+.glow,
+.noise,
+.map-orbit,
+.product-art::before,
+.product-art::after {
+  pointer-events: none !important;
+}
+.q-sidebar {
+  background: #111814;
+}
+.q-sidebar-brand .brand {
+  gap: 11px;
+}
+.q-nav-button {
+  border-radius: 3px !important;
+}
+.workspace-topbar {
+  background: #141b16;
+}
+.q-dialog {
+  background: #1d281f !important;
+  border-color: #6a7459 !important;
+  box-shadow: 0 25px 100px #0008;
+  border-radius: 6px !important;
+}
+.page-heading h1 {
+  font-family: 'Songti SC', 'STSong', serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+.editor-panel,
+.radar-card,
+.evaluation-overview,
+.capability-card,
+.style-card,
+.case-card,
+.campaign-insights,
+.reflection-summary,
+.model-connection,
+.review-banner,
+.brief-box {
+  border-radius: 5px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.page-heading {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 25px;
+}
+.hero-placeholder,
+.aura {
+  pointer-events: none;
+}
+.product-dossier {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 27px;
+  padding: 28px 0 35px;
+  border-bottom: 1px solid var(--line);
+}
+.dossier-art {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  background: #27372a;
+}
+.dossier-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dossier-art > span {
+  font:
+    70px 'Songti SC',
+    serif;
+}
+.product-dossier h2 {
+  font:
+    28px 'Songti SC',
+    serif;
+  margin: 8px 0 10px;
+}
+.product-dossier p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.product-dossier ul {
+  font-size: 11px;
+  color: #a2b3a0;
+  padding-left: 16px;
+  margin-top: 17px;
+  line-height: 1.9;
+}
+.project-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 30px;
+  margin-top: 5px;
+}
+.project-platform {
+  border-bottom: 1px solid #5d725033;
+  padding: 25px 0;
+}
+.project-platform:hover {
+  background: #ffffff03;
+}
+.project-platform > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.project-platform h3 {
+  font-size: 17px;
+}
+.project-platform svg {
+  margin-left: auto;
+  color: var(--gold);
+}
+.project-platform p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.project-platform > span {
+  display: flex;
+  justify-content: space-between;
+  color: #d4cbad;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+.project-platform small {
+  font-size: 10px;
+  color: #8fa18e;
+}
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 30px 0;
+}
+.project-actions > div {
+  flex: 1;
+}
+.project-actions h3 {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+.project-actions p {
+  font-size: 11px;
+  color: var(--muted);
+  max-width: 300px;
+}
+.insight-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.insight-link > span {
+  color: var(--gold);
+  font-size: 10px;
+}
+.insight-link > div {
+  flex: 1;
+}
+.insight-link strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+.insight-link p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.review-result {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border-top: 1px solid #a78b65;
+  border-bottom: 1px solid var(--line);
+  margin: 30px 0;
+  padding: 36px 0;
+  gap: 42px;
+}
+.review-score > span {
+  font-size: 11px;
+  color: var(--gold);
+}
+.review-score strong {
+  font:
+    64px/1.3 ui-monospace,
+    monospace;
+  display: block;
+  font-weight: 400;
+}
+.review-score small {
+  font-size: 14px;
+  color: var(--muted);
+  margin-left: 7px;
+}
+.review-score p {
+  font-size: 12px;
+  color: #c0c8b7;
+}
+.review-conclusion h2 {
+  font:
+    30px/1.6 'Songti SC',
+    serif;
+  margin: 10px 0;
+}
+.review-conclusion p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  max-width: 560px;
+}
+.review-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin: 35px 0;
+}
+.review-findings section {
+  border-left: 1px solid #6f7252;
+  padding: 5px 20px;
+}
+.review-findings span {
+  font-size: 10px;
+  color: var(--gold);
+}
+.review-findings h3 {
+  font-size: 16px;
+  margin: 12px 0;
+}
+.review-findings p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.review-method {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+.review-method summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #cfb88c;
+}
+.method-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin: 20px 0;
+}
+.evaluation-platforms {
+  flex-wrap: wrap;
+}
+.evaluation-platforms button {
+  border-radius: 3px;
+}
+.review-banner .text-link {
+  flex-shrink: 0;
+}
+.bar-chart,
+.home-hero,
+.q-home svg {
+  contain: layout style;
+}
+.brand {
+  min-width: 0;
+}
+.model-card {
+  background: var(--surface) !important;
+}
+@media (max-width: 900px) {
+  .review-findings {
+    gap: 15px;
+  }
+  .review-findings section {
+    padding: 5px 12px;
+  }
+  .review-result {
+    grid-template-columns: 160px 1fr;
+    gap: 20px;
+  }
+  .project-actions {
+    flex-wrap: wrap;
+  }
+  .project-actions > div {
+    min-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .product-dossier {
+    grid-template-columns: 100px 1fr;
+    gap: 18px;
+  }
+  .product-dossier h2 {
+    font-size: 23px;
+  }
+  .product-dossier ul {
+    font-size: 10px;
+  }
+  .project-platform-grid {
+    grid-template-columns: 1fr;
+  }
+  .review-result {
+    grid-template-columns: 1fr;
+    padding: 25px 0;
+    gap: 20px;
+  }
+  .review-score strong {
+    font-size: 50px;
+  }
+  .review-findings {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .review-conclusion h2 {
+    font-size: 25px;
+  }
+  .review-banner {
+    flex-wrap: wrap;
+  }
+  .dimension-table {
+    overflow: auto;
+  }
+  .dimension-row {
+    min-width: 650px;
+  }
+  .opening .shandong-map {
+    contain: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.runtime-error {
+  max-width: 680px;
+  margin: 15vh auto;
+  padding: 30px;
+}
+.runtime-error h1 {
+  font:
+    32px 'Songti SC',
+    serif;
+  margin: 20px 0;
+}
+.runtime-error p {
+  color: var(--muted);
+  margin: 15px 0 30px;
+}
+.runtime-error > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

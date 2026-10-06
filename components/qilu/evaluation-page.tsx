@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowUpRight, ScanLine } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import {
   Select,
   SelectContent,
@@ -10,9 +10,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Progress } from '@/components/ui/progress';
 import { useWorkspace } from '@/stores/workspace';
-import { PageHeading, PlatformBadge, Radar, ScoreOrb } from './shared';
+import { PageHeading, PlatformBadge } from './shared';
 import { platforms } from '@/features/catalog';
 import { evaluate } from '@/features/evaluation';
 import type { PlatformId } from '@/types/domain';
@@ -20,20 +19,22 @@ export default function EvaluationPage() {
   const params = useSearchParams();
   const { getCampaign, campaigns } = useWorkspace();
   const [campaignId, setCampaignId] = useState(params.get('campaign') || 'yantai-apple');
-  const [platform, setPlatform] = useState<PlatformId>('xiaohongshu');
+  const [platform, setPlatform] = useState<PlatformId>('douyin');
   const campaign = getCampaign(campaignId) || getCampaign('yantai-apple')!;
   const active = campaign.platforms.includes(platform) ? platform : campaign.platforms[0];
-  const evaluation = evaluate(campaign.contents[active]!);
+  const result = evaluate(campaign.contents[active]!);
+  const weak = [...result.dimensions].sort((a, b) => a.score - b.score)[0];
+  const strong = [...result.dimensions].sort((a, b) => b.score - a.score)[0];
   const revision = campaign.revisions[active]?.at(-1);
   return (
     <>
       <PageHeading
-        eyebrow="PLATFORM ADAPTATION INDEX"
-        title="让每一次优化，有据可循。"
-        description="七个维度，理解内容与平台之间的距离。PAI 是原型辅助指标，不是市场效果预测。"
+        eyebrow="CONTENT REVIEW"
+        title="这份内容，还需要改什么？"
+        description="内容适配检查：按平台结构、场景与事实说明检查文本，给出可执行建议。"
         action={
           <Select value={campaignId} onValueChange={setCampaignId}>
-            <SelectTrigger className="q-select">
+            <SelectTrigger className="q-select" aria-label="选择检查项目">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -49,91 +50,112 @@ export default function EvaluationPage() {
           </Select>
         }
       />
-      <div className="evaluation-platforms">
+      <div className="evaluation-platforms" role="group" aria-label="选择检查平台">
         {campaign.platforms.map((p) => (
-          <button key={p} onClick={() => setPlatform(p)} className={active === p ? 'active' : ''}>
+          <button
+            key={p}
+            onClick={() => setPlatform(p)}
+            className={active === p ? 'active' : ''}
+            aria-pressed={active === p}
+          >
             <PlatformBadge platform={p} />
             {platforms[p].name}
-            <span>{evaluate(campaign.contents[p]!).score}</span>
           </button>
         ))}
       </div>
-      <div className="evaluation-top">
-        <section className="evaluation-overview">
-          <div className="section-label">
-            ADAPTATION OVERVIEW <span>规则引擎 / v1.0</span>
-          </div>
-          <div className="overview-body">
-            <ScoreOrb score={evaluation.score} />
-            <div>
-              <span className="demo-tag">可解释的原型评价</span>
-              <h2>{evaluation.score >= 85 ? '表达更贴近平台了。' : '好内容，还可以更进一步。'}</h2>
-              <p>
-                当前评分来自可复现的文本规则。视觉维度仅检查创作
-                Prompt，用户匹配仅检查场景关联，均未经大规模验证。
-              </p>
-              <Link className="btn primary" href={`/platform/${campaign.id}/${active}`}>
-                <ScanLine size={14} />
-                进入内容优化 <ArrowUpRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </section>
-        <section className="radar-card">
-          <div className="section-label">
-            7 DIMENSIONS <span>多维适配表现</span>
-          </div>
-          <Radar evaluation={evaluation} />
-        </section>
-      </div>
-      <div className="section-heading">
-        <h2>每一分，都有解释。</h2>
-        <span>总分 = Σ（维度分 × 权重）</span>
-      </div>
-      <div className="dimension-table">
-        <div className="dimension-row table-head">
-          <span>评价维度 / 权重</span>
-          <span>适配表现</span>
-          <span>评价依据</span>
-          <span>改进建议</span>
-        </div>
-        {evaluation.dimensions.map((d) => (
-          <div className="dimension-row" key={d.key}>
-            <div>
-              <strong>{d.label}</strong>
-              <small>{Math.round(d.weight * 100)}%</small>
-            </div>
-            <div>
-              <strong>{d.score}</strong>
-              <Progress className="q-progress" value={d.score} />
-            </div>
-            <p>{d.evidence}</p>
-            <p>{d.score >= 85 ? '已满足当前规则，建议人工复核语境。' : d.suggestion}</p>
-          </div>
-        ))}
-      </div>
-      {evaluation.warnings.length > 0 && (
-        <div className="error-note">{evaluation.warnings.join(' ')}</div>
-      )}
-      <div className="reflection-summary">
-        <div>
-          <span className="section-label">REFLECTION LOOP</span>
-          <h3>{revision ? '从问题诊断，到再次评价。' : '先发现问题，再改进表达。'}</h3>
+      <section className="review-result">
+        <div className="review-score">
+          <span>文本规则符合度</span>
+          <strong>
+            {result.score}
+            <small>/100</small>
+          </strong>
           <p>
-            {revision
-              ? revision.reason
-              : '内容低于 85 分时，Agent 将重构场景、内容结构与 CTA，再使用同一套规则评价。'}
+            {result.warnings.length
+              ? '有信息风险，需要核实'
+              : result.score >= 85
+                ? '内容结构基本齐全'
+                : '内容结构仍需补全'}
           </p>
         </div>
-        <div className="score-change">
-          <span>{revision?.beforeScore ?? evaluation.score}</span>
-          <i>→</i>
-          <strong>{revision?.afterScore ?? '?'}</strong>
+        <div className="review-conclusion">
+          <h2>
+            {result.warnings.length
+              ? '先处理无依据的承诺。'
+              : result.score >= 85
+                ? '可以继续审核事实与素材。'
+                : '先补齐内容，再准备发布。'}
+          </h2>
+          <p>本检查不预测传播表现；高分也不代表资料真实或商品质量合格。</p>
+          <Link className="btn primary" href={`/platform/${campaign.id}/${active}`}>
+            进入编辑与事实复核 <ArrowUpRight size={14} />
+          </Link>
         </div>
-        <Link href={`/platform/${campaign.id}/${active}`} className="btn secondary">
-          查看优化过程 <ArrowUpRight size={14} />
-        </Link>
+      </section>
+      <div className="review-findings">
+        <section>
+          <span>主要优势</span>
+          <h3>{strong.label}</h3>
+          <p>{strong.evidence}</p>
+        </section>
+        <section>
+          <span>优先关注</span>
+          <h3>{result.warnings.length ? '宣传依据' : weak.label}</h3>
+          <p>{result.warnings[0] || weak.evidence}</p>
+        </section>
+        <section>
+          <span>下一步</span>
+          <h3>{result.warnings.length ? '补充依据或删除承诺' : '核实产品资料'}</h3>
+          <p>
+            {result.warnings.length
+              ? '核对可验证来源，避免把模板内容当作事实。'
+              : `${weak.suggestion}；同时确认产地、规格、价格与素材来源。`}
+          </p>
+        </section>
       </div>
+      <details className="review-method">
+        <summary>查看七项检查依据与评分方法</summary>
+        <p className="method-note">
+          固定规则的辅助检查，权重合计 100%。视觉只检查 Prompt
+          文本；用户匹配只检查场景词。不是研究验证的传播指数。
+        </p>
+        <div className="dimension-table">
+          <div className="dimension-row table-head">
+            <span>检查项 / 权重</span>
+            <span>分数</span>
+            <span>判断依据</span>
+            <span>改进方向</span>
+          </div>
+          {result.dimensions.map((d) => (
+            <div className="dimension-row" key={d.key}>
+              <div>
+                <strong>{d.label}</strong>
+                <small>{Math.round(d.weight * 100)}%</small>
+              </div>
+              <strong>{d.score}</strong>
+              <p>{d.evidence}</p>
+              <p>{d.suggestion}</p>
+            </div>
+          ))}
+        </div>
+      </details>
+      {revision && (
+        <div className="reflection-summary">
+          <div>
+            <span className="section-label">优化记录</span>
+            <h3>同一套规则，检查前后变化。</h3>
+            <p>{revision.reason}</p>
+          </div>
+          <div className="score-change">
+            <span>{revision.beforeScore}</span>
+            <i>→</i>
+            <strong>{revision.afterScore}</strong>
+          </div>
+          <Link href={`/platform/${campaign.id}/${active}`} className="btn secondary">
+            查看改写记录 ↗
+          </Link>
+        </div>
+      )}
     </>
   );
 }

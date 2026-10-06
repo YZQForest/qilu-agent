@@ -26,12 +26,12 @@ import {
   SidebarProvider,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Brand } from './home';
+import { Brand } from './brand';
 import { WorkspaceProvider, useWorkspace } from '@/stores/workspace';
 const nav = [
   { href: '/app', title: '智能体工作台', en: 'WORKSPACE', icon: Sparkles },
   { href: '/studio', title: '创意工作室', en: 'STUDIO', icon: Layers3 },
-  { href: '/evaluation', title: 'PAI 适配评价', en: 'EVALUATION', icon: ScanLine },
+  { href: '/evaluation', title: '内容适配检查', en: 'EVALUATION', icon: ScanLine },
   { href: '/models', title: 'AI 能力中心', en: 'MODEL HUB', icon: Orbit },
   { href: '/cases', title: '齐鲁案例库', en: 'CASE LIBRARY', icon: LayoutGrid },
 ];

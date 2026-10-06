@@ -93,7 +93,7 @@ export function FlowPanel({ events, busy = false }: { events: FlowEvent[]; busy?
     </aside>
   );
 }
-export function ScoreOrb({ score, label = 'PAI 适配指数' }: { score: number; label?: string }) {
+export function ScoreOrb({ score, label = '内容适配度' }: { score: number; label?: string }) {
   return (
     <div className="score-orb" style={{ '--score': `${score}%` } as React.CSSProperties}>
       <div>
@@ -196,11 +196,11 @@ export function ExportButton({ campaign }: { campaign: Campaign }) {
       onClick={() => {
         downloadFile(
           campaign.product.name + '-传播内容.md',
-          `# ${campaign.product.name}\n\n模式：${campaign.mode}；${campaign.reviewed ? '用户已标记审核' : '未人工审核'}\nPAI 为原型辅助指标。\n\n` +
+          `# ${campaign.product.name}\n\n模式：${campaign.mode}；${campaign.reviewed ? '用户已标记审核' : '未人工审核'}\n内容适配检查 为原型辅助指标。\n\n` +
             campaign.platforms
               .map(
                 (p) =>
-                  `## ${platforms[p].name}\n\n${contentText(campaign.contents[p]!)}\n\nPAI ${campaign.evaluations[p]?.score}/100`,
+                  `## ${platforms[p].name}\n\n${contentText(campaign.contents[p]!)}\n\n内容适配检查 ${campaign.evaluations[p]?.score}/100`,
               )
               .join('\n\n---\n\n'),
         );

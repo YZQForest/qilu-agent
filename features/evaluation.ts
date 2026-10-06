@@ -13,11 +13,11 @@ export function evaluate(content: Content): Evaluation {
   );
   const p = content.platform;
   const language =
-    p === 'xiaohongshu'
+    p === 'weibo'
       ? /我|你|日常/.test(text)
         ? 90
         : 48
-      : p === 'douyin'
+      : ['douyin', 'kuaishou', 'bilibili'].includes(p)
         ? content.hook.includes('？')
           ? 91
           : 52
@@ -28,22 +28,21 @@ export function evaluate(content: Content): Evaluation {
           : /规格|配送/.test(text)
             ? 91
             : 50;
-  const structure =
-    p === 'douyin'
-      ? content.shots.length >= 4
-        ? 94
-        : 44
-      : p === 'wechat'
-        ? content.body.length >= 420 && /01|一、/.test(content.body)
-          ? 91
-          : 48
-        : p === 'commerce'
-          ? /参数/.test(content.body) && /售后/.test(content.body)
-            ? 94
-            : 52
-          : content.body.length >= 120 && content.tags.length >= 3
-            ? 92
-            : 48;
+  const structure = ['douyin', 'kuaishou', 'bilibili'].includes(p)
+    ? content.shots.length >= 4
+      ? 94
+      : 44
+    : p === 'wechat'
+      ? content.body.length >= 420 && /01|一、/.test(content.body)
+        ? 91
+        : 48
+      : p === 'taobao'
+        ? /参数/.test(content.body) && /售后/.test(content.body)
+          ? 94
+          : 52
+        : content.body.length >= 100 && content.tags.length >= 3
+          ? 92
+          : 48;
   const audience = /日常|下午|周末|厨房|餐桌|居家/.test(text) ? 89 : 55;
   const visual = content.imagePrompt.length > 45 ? 86 : 45;
   const hook =
@@ -58,9 +57,9 @@ export function evaluate(content: Content): Evaluation {
       '平台语言',
       language,
       0.16,
-      p === 'xiaohongshu'
+      p === 'weibo'
         ? '检查第一人称与日常表达'
-        : p === 'douyin'
+        : ['douyin', 'kuaishou', 'bilibili'].includes(p)
           ? '检查口语化与提问句'
           : '检查平台信息表达',
       '减少广告化套话，使用具体的生活表达',
@@ -70,9 +69,9 @@ export function evaluate(content: Content): Evaluation {
       '内容结构',
       structure,
       0.2,
-      p === 'douyin'
+      ['douyin', 'kuaishou', 'bilibili'].includes(p)
         ? `检测到 ${content.shots.length} 个分镜`
-        : p === 'xiaohongshu'
+        : p === 'weibo'
           ? `${content.body.length} 字正文、${content.tags.length} 个话题`
           : `${content.body.length} 字，检查章节或参数区块`,
       '补全平台必需结构与信息层次',

@@ -1,4 +1,4 @@
-export type PlatformId = 'xiaohongshu' | 'douyin' | 'wechat' | 'commerce';
+export type PlatformId = 'douyin' | 'kuaishou' | 'wechat' | 'weibo' | 'bilibili' | 'taobao';
 export type Capability =
   | 'REASONING'
   | 'TEXT_GENERATION'
