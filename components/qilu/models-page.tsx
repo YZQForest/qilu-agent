@@ -53,7 +53,7 @@ export default function ModelsPage() {
     setCapability(id);
     setKey('');
     setError('');
-    setAdvanced(id === 'IMAGE_GENERATION');
+    setAdvanced(true);
     setProvider(id === 'IMAGE_GENERATION' ? 'compatible' : 'deepseek');
     setBaseUrl(id === 'IMAGE_GENERATION' ? '' : 'https://api.deepseek.com');
     setModel(id === 'IMAGE_GENERATION' ? '' : 'deepseek-flash');
@@ -132,7 +132,7 @@ export default function ModelsPage() {
     <>
       <PageHeading
         eyebrow="YOUR AI, CONNECTED."
-        title="AI 能力中心"
+        title="模型 API 配置"
         description="按需连接你的 AI 服务。复杂的模型调度，交给 Agent。"
       />
       <div className="model-banner">
@@ -152,6 +152,18 @@ export default function ModelsPage() {
         </div>
         <span className="demo-tag">{ready ? 'LIVE CAPABILITIES' : 'DEMO AVAILABLE'}</span>
       </div>
+      <section className="api-settings-callout">
+        <div>
+          <span className="section-label">YOUR API, YOUR MODELS</span>
+          <h2>连接你正在使用的模型</h2>
+          <p>
+            支持 DeepSeek 与兼容接口。填写 API Key、服务地址和模型 ID；连接检测会发出一次真实请求。
+          </p>
+        </div>
+        <button className="btn primary" onClick={() => open('TEXT_GENERATION')}>
+          配置模型 API <Plus size={16} />
+        </button>
+      </section>
       <div className="capability-grid">
         {capabilities.map((cap, i) => {
           const Icon = icons[i];
@@ -336,12 +348,12 @@ export default function ModelsPage() {
                 />
               </label>
               <button className="advanced-toggle" onClick={() => setAdvanced(!advanced)}>
-                Advanced · 高级设置 <ChevronDown size={12} />
+                服务地址与模型设置 <ChevronDown size={12} />
               </button>
               {advanced && (
                 <div className="advanced-fields">
                   <label className="model-input">
-                    Base URL
+                    服务地址 · Base URL
                     <input
                       value={baseUrl}
                       onChange={(e) => setBaseUrl(e.target.value)}
@@ -350,7 +362,7 @@ export default function ModelsPage() {
                     />
                   </label>
                   <label className="model-input">
-                    Model ID
+                    模型名称 · Model ID
                     <input
                       value={model}
                       onChange={(e) => setModel(e.target.value)}

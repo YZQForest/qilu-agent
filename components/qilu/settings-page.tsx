@@ -1,4 +1,5 @@
 'use client';
+import Link from '@/components/qilu/link';
 import { useSyncExternalStore } from 'react';
 import { subscribeMotion, readMotion, writeMotion } from '@/stores/preferences';
 import { Switch } from '@/components/ui/switch';
@@ -28,6 +29,19 @@ export default function SettingsPage() {
         title="偏好设置"
         description="调整创作体验，管理当前设备上的草稿与连接。"
       />
+      <section className="api-settings-callout">
+        <div>
+          <span className="section-label">MODEL CONNECTION</span>
+          <h2>模型 API 配置</h2>
+          <p>
+            填写服务地址、模型 ID 与 API Key，检测连接后即可用于创作。当前已连接{' '}
+            {connections.length} 个服务。
+          </p>
+        </div>
+        <Link className="btn primary" href="/models">
+          配置 API 与模型 →
+        </Link>
+      </section>
       <div className="settings-panel">
         <h2>体验偏好</h2>
         <div className="setting-row">

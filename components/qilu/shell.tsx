@@ -32,7 +32,7 @@ const nav = [
   { href: '/app', title: '智能体工作台', en: 'WORKSPACE', icon: Sparkles },
   { href: '/studio', title: '创意工作室', en: 'STUDIO', icon: Layers3 },
   { href: '/evaluation', title: '内容适配检查', en: 'EVALUATION', icon: ScanLine },
-  { href: '/models', title: 'AI 能力中心', en: 'MODEL HUB', icon: Orbit },
+  { href: '/models', title: '模型 API 配置', en: 'MODEL HUB', icon: Orbit },
   { href: '/cases', title: '齐鲁案例库', en: 'CASE LIBRARY', icon: LayoutGrid },
 ];
 function Navigation() {
@@ -85,9 +85,10 @@ function Navigation() {
       </SidebarContent>
       <SidebarFooter onClick={closeOnNavigation}>
         <Link href="/models" className="sidebar-capability">
-          <span className="status-dot" /> {connections.length ? '真实模型已连接' : 'DEMO MODE'}
+          <span className="status-dot" />{' '}
+          {connections.length ? '真实模型已连接' : '连接你的模型 API'}
           <small>
-            {connections.length ? '模型增强 · 随时切换' : '无需 API Key，完整体验'}
+            {connections.length ? '模型增强 · 随时切换' : '服务地址 · 模型 · API Key'}
             <ArrowUpRight size={13} />
           </small>
         </Link>
@@ -141,6 +142,9 @@ function WorkspaceFrame({ children }: { children: React.ReactNode }) {
             <span className="topbar-indicator">
               <i /> 本地草稿自动保存
             </span>
+            <Link href="/models" className="topbar-api">
+              <Orbit size={14} /> 配置模型 API
+            </Link>
             <Link href="/transparency" className="prototype-tag">
               RESEARCH PREVIEW <ArrowUpRight size={11} />
             </Link>

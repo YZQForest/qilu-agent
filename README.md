@@ -34,7 +34,7 @@ npm start
 4. 切换抖音 → 查看 Hook、时间轴、分镜、旁白与镜头运动。
 5. 内容适配检查 → 先查看主要优势、风险与建议，按需展开七项依据。
 6. 创意工作室 → 图片创作方案、视频完整 Prompt、产品素材。
-7. AI 能力中心 → 连接自己的模型，或继续使用 Demo。
+7. 模型 API 配置 → 连接自己的模型，或继续使用 Demo。
 
 首页、工作台、项目、六个平台工作区、创意工作室、评价、模型中心、案例库、设置、透明度均使用真实路由。五个预设案例均可打开、编辑、优化和导出。
 
@@ -57,7 +57,7 @@ tests/core.test.ts        核心逻辑与代理验证
 docs/                     验收、接口与限制说明
 ```
 
-技术栈：React 19、TypeScript、Next App Router 兼容的 Vinext/Vite、Tailwind 4、Radix/shadcn、Lucide、Zod。无需重型 3D 引擎；地图使用 DataV GeoAtlas 山东十六市 GeoJSON 与同源 SVG 投影；城市位置使用数据中的中心坐标。边界简化用于展示，不作为导航或测绘依据。动效使用 CSS，首次会话开场 3.9 秒，可跳过；支持减少动态效果。统计仅来自本设备草稿，没有平台流量数据。
+技术栈：React 19、TypeScript、Next App Router 兼容的 Vinext/Vite、Tailwind 4、Radix/shadcn、Lucide、Zod。无需重型 3D 引擎；地图使用 DataV GeoAtlas 山东十六市 GeoJSON 与同源 SVG 投影；城市位置使用数据中的中心坐标。边界简化用于展示，不作为导航或测绘依据。动效使用 CSS 与 Web Animations：首页每次进入与刷新重播 3.9 秒开场，可跳过；大项切换约 2.2 秒，内容和控件同步可用；支持减少动态效果。统计仅来自本设备草稿，没有平台流量数据。
 
 ## Agent 与能力路由
 

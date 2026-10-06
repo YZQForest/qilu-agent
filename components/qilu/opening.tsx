@@ -6,22 +6,14 @@ export function Opening() {
   const [visible, setVisible] = useState(false);
   const finish = useCallback(() => setVisible(false), []);
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem('qilu-intro-v2') === 'seen';
-      sessionStorage.setItem('qilu-intro-v2', 'seen');
-    } catch {
-      seen = true;
-    }
     const lowPower = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
     if (
-      seen ||
       matchMedia('(prefers-reduced-motion: reduce)').matches ||
       readMotion() ||
       (lowPower && lowPower <= 2)
     )
       return;
-    // A client-only first-visit effect; no body scroll or pointer lock is used.
+    // Each homepage mount, including refresh, replays the opening. No session cache.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setVisible(true);
   }, []);
