@@ -25,7 +25,7 @@ export default function CasesPage() {
             不止一种打开方式。
           </h2>
           <p>
-            从办公室的下午茶，到 15 秒的生活切片。看看 Agent
+            从办公室的下午茶，到 15 秒的生活切片。看看 AI 助手
             如何让同一份产品素材，在不同平台自然生长。
           </p>
           <div className="case-platforms">

@@ -33,7 +33,7 @@ export default function CampaignPage({ id }: { id: string }) {
         signal: abort.current.signal,
       });
       saveCampaign({ ...result, id: campaign.id });
-      toast.success('内容已生成，已完成适配检查与一轮优化');
+      toast.success('内容已生成，并完成一次检查和修改');
     } catch {
       toast.info('任务已取消或未完成，原内容已保留');
     } finally {
@@ -105,11 +105,11 @@ export default function CampaignPage({ id }: { id: string }) {
           <div className="project-actions">
             <div>
               <h3>重新生成这个项目</h3>
-              <p>无模型时使用示例模板；已连接模型时按能力路由。原项目将在完成后更新。</p>
+              <p>未连接 AI 时生成示例；已连接时使用你的 AI 服务。完成后会更新这份项目。</p>
             </div>
             <button className="btn primary" disabled={busy} onClick={() => void replay()}>
               {busy ? <LoaderCircle size={15} className="spin" /> : <Play size={14} />}{' '}
-              {busy ? '正在执行…' : '运行 Agent'}
+              {busy ? '正在执行…' : '重新生成内容'}
             </button>
             {busy && (
               <button className="btn secondary" onClick={() => abort.current?.abort()}>

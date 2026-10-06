@@ -65,7 +65,7 @@ export default function EvaluationPage() {
       </div>
       <section className="review-result">
         <div className="review-score">
-          <span>文本规则符合度</span>
+          <span>内容检查评分</span>
           <strong>
             {result.score}
             <small>/100</small>

@@ -59,7 +59,9 @@ export default function StudioPage() {
       setMessage(
         result.source === 'live'
           ? '图片已由连接的服务生成，请人工检查后使用。'
-          : result.reason || '创作方案已生成',
+          : connections.some((connection) => connection.capabilities.includes('IMAGE_GENERATION'))
+            ? result.reason || '图片 AI 暂不可用，已保留制作说明。'
+            : '尚未连接图片 AI，已生成可修改的图片制作说明。',
       );
       if (result.source === 'fallback') setPrompt(result.text);
       toast.success(result.source === 'live' ? '图片生成完成' : '图片创作说明已准备好');

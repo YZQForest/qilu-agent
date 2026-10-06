@@ -105,7 +105,7 @@ export function FlowPanel({ events, busy = false }: { events: FlowEvent[]; busy?
     </aside>
   );
 }
-export function ScoreOrb({ score, label = '内容适配度' }: { score: number; label?: string }) {
+export function ScoreOrb({ score, label = '内容检查评分' }: { score: number; label?: string }) {
   return (
     <div className="score-orb" style={{ '--score': `${score}%` } as React.CSSProperties}>
       <div>
