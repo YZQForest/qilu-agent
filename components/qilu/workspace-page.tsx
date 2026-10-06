@@ -27,6 +27,7 @@ import {
   understandBrief,
 } from '@/features/catalog';
 import { runAgent } from '@/agent/orchestrator';
+import { createLocalId } from '@/lib/local-id';
 import type { FlowEvent, Material, PlatformId } from '@/types/domain';
 export default function WorkspacePage() {
   const router = useRouter();
@@ -58,10 +59,10 @@ export default function WorkspacePage() {
           reader.onerror = reject;
           reader.readAsDataURL(file);
         });
-        next.push({ id: crypto.randomUUID(), name: file.name, type: 'image', data });
+        next.push({ id: createLocalId(), name: file.name, type: 'image', data });
       } else if (/\.(txt|md)$/i.test(file.name)) {
         next.push({
-          id: crypto.randomUUID(),
+          id: createLocalId(),
           name: file.name,
           type: 'text',
           data: (await file.text()).slice(0, 15000),

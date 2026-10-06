@@ -30,6 +30,7 @@ import { useWorkspace } from '@/stores/workspace';
 import { capabilities } from '@/features/catalog';
 import { chatAdapter, imageAdapter } from '@/ai/providers/adapters';
 import { PageHeading } from './shared';
+import { createLocalId } from '@/lib/local-id';
 import type { Capability, ModelConnection } from '@/types/domain';
 const icons = [BrainCircuit, Type, ScanEye, ImageIcon, Video];
 export default function ModelsPage() {
@@ -78,7 +79,7 @@ export default function ModelsPage() {
     setBusy(true);
     setError('');
     const candidate: ModelConnection = {
-      id: crypto.randomUUID(),
+      id: createLocalId(),
       name: provider === 'deepseek' ? 'DeepSeek' : new URL(baseUrl).hostname,
       adapter: provider,
       baseUrl,

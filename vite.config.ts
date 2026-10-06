@@ -37,6 +37,10 @@ const localBindingConfig = {
 };
 
 export default defineConfig(async ({ command }) => {
+  // The VPS runs the Node production server, without Cloudflare bindings.
+  if (process.env.QILU_DEPLOY_TARGET === "node") {
+    return { plugins: [vinext()] };
+  }
   // Use Miniflare's local Request.cf placeholder unless fetching is requested.
   process.env.CLOUDFLARE_CF_FETCH_ENABLED ??= "false";
   process.env.WRANGLER_SEND_METRICS ??= "false";
