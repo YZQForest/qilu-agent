@@ -20,14 +20,26 @@ interface WorkspaceState {
   setMaterials: (m: Material[]) => void;
   saveCampaign: (c: Campaign) => void;
   getCampaign: (id: string) => Campaign | undefined;
-  setConnections: (c: ModelConnection[]) => void;
   clearDrafts: () => void;
   ready: boolean;
 }
+const managedConnections: ModelConnection[] = [
+  {
+    id: 'managed-deepseek',
+    name: 'DeepSeek',
+    adapter: 'managed',
+    baseUrl: '',
+    model: '',
+    key: '',
+    capabilities: ['REASONING', 'TEXT_GENERATION', 'VISION_UNDERSTANDING'],
+    priority: 0,
+    timeout: 43_000,
+    verified: true,
+  },
+];
 const WorkspaceContext = createContext<WorkspaceState | null>(null);
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const campaigns = useSyncExternalStore(subscribeDrafts, readDrafts, readServerDrafts);
-  const [connections, setConnections] = useState<ModelConnection[]>([]);
   const [materials, setMaterials] = useState<Material[]>([]);
   const ready = useSyncExternalStore(
     subscribeDrafts,
@@ -88,12 +100,11 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     <WorkspaceContext.Provider
       value={{
         campaigns,
-        connections,
+        connections: managedConnections,
         materials,
         setMaterials,
         saveCampaign,
         getCampaign,
-        setConnections,
         clearDrafts,
         ready,
       }}

@@ -105,7 +105,7 @@ export default function CampaignPage({ id }: { id: string }) {
           <div className="project-actions">
             <div>
               <h3>重新生成这个项目</h3>
-              <p>未连接 AI 时生成示例；已连接时使用你的 AI 服务。完成后会更新这份项目。</p>
+              <p>DeepSeek 会重新起草。完成后更新这份项目，需要重新核对内容。</p>
             </div>
             <button className="btn primary" disabled={busy} onClick={() => void replay()}>
               {busy ? <LoaderCircle size={15} className="spin" /> : <Play size={14} />}{' '}
@@ -127,10 +127,10 @@ export default function CampaignPage({ id }: { id: string }) {
               className="text-link"
               onClick={() => {
                 saveCampaign({ ...campaign, reviewed: !campaign.reviewed });
-                toast.success(campaign.reviewed ? '已撤回审核标记' : '已标记人工审核');
+                toast.success(campaign.reviewed ? '已撤回查看标记' : '已标记查看');
               }}
             >
-              {campaign.reviewed ? '已审核 · 撤回' : '标记已审核'} →
+              {campaign.reviewed ? '已查看 · 撤回' : '标记已查看'} →
             </button>
           </div>
         </section>

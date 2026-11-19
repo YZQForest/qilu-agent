@@ -10,13 +10,27 @@ import {
 } from '@/stores/navigation-motion';
 
 const destinations: Record<string, [string, string]> = {
-  '/app': ['智能体工作台', '告诉我你的产品，一起写出好内容'],
+  '/app': ['智能体工作台', '填报资料、生成初稿、人工复核'],
+  '/platform-creation': ['跨平台创作', '为不同发布平台准备创意草稿'],
   '/studio': ['创意工作室', '为产品寻找合适的文字与画面'],
   '/evaluation': ['内容检查', '看看哪里需要补充，怎样改得更好'],
-  '/models': ['模型 API 配置', '连接你自己的 AI 服务'],
-  '/cases': ['示例体验', '跟着一份好物，走一遍创作过程'],
+  '/cases': ['齐鲁案例库', '跟着一份好物，走一遍创作过程'],
+  '/history': ['历史任务', '找回本机的稿件与审核记录'],
   '/settings': ['使用设置', '调整动画、草稿与连接'],
   '/': ['齐鲁风物', '从十六座城，开启下一份灵感'],
+};
+
+const scenes = {
+  folio: [
+    ['translate(16px, 5px) rotate(-13deg)', 'translate(-17px, 5px) rotate(-9deg)'],
+    ['translate(3px, 6px) scaleX(.25) rotateY(-72deg)', 'translate(0, 0) scaleX(1) rotateY(0deg)'],
+    ['translate(-12px, 9px) scaleX(.35)', 'translate(22px, 8px) scaleX(1) rotate(9deg)'],
+  ],
+  studio: [
+    ['translate(-38px, 36px) rotate(-22deg) scale(.65)', 'translate(-34px, 5px) rotate(-13deg)'],
+    ['translate(0, 34px) scale(.74)', 'translate(0, -9px) scale(1)'],
+    ['translate(38px, 36px) rotate(22deg) scale(.65)', 'translate(34px, 5px) rotate(13deg)'],
+  ],
 };
 
 // The transition starts from shared transient navigation metadata; pathname changes
@@ -50,29 +64,33 @@ export function RouteMotion() {
           : ['创作项目', '整理资料，继续完善你的内容']);
       if (title.current) title.current.textContent = copy[0];
       if (description.current) description.current.textContent = copy[1];
+      const scene =
+        destination === '/studio'
+          ? 'studio'
+          : destination === '/app' || destination === '/history'
+            ? 'folio'
+            : 'quiet';
+      stage.current.dataset.scene = scene;
       const overlay = stage.current.animate(
-        [
-          { opacity: 0.85 },
-          { opacity: 1, offset: 0.16 },
-          { opacity: 1, offset: 0.55 },
-          { opacity: 0 },
-        ],
+        [{ opacity: 0 }, { opacity: 1, offset: 0.14 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }],
         { duration: remaining, easing: 'ease-in-out' },
       );
       animations.current.push(overlay);
-      stage.current.querySelectorAll<HTMLElement>('.transition-ribbon').forEach((ribbon, index) => {
+      stage.current.querySelectorAll<HTMLElement>('.transition-leaf').forEach((leaf, index) => {
+        const [start, end] = (scene === 'studio' ? scenes.studio : scenes.folio)[index];
         animations.current.push(
-          ribbon.animate(
+          leaf.animate(
             [
-              { transform: 'translate3d(-120%, 15%, 0) rotate(-24deg) scale(.8)', opacity: 0 },
-              {
-                transform: 'translate3d(0, 0, 0) rotate(-14deg) scale(1.05)',
-                opacity: 0.85,
-                offset: 0.4,
-              },
-              { transform: 'translate3d(130%, -20%, 0) rotate(4deg) scale(1.15)', opacity: 0 },
+              { transform: start, opacity: 0 },
+              { transform: end, opacity: 1, offset: 0.4 },
+              { transform: end, opacity: 1 },
             ],
-            { duration: remaining * 0.95, delay: index * 75, easing: 'cubic-bezier(.22,1,.36,1)' },
+            {
+              duration: remaining,
+              delay: index * remaining * 0.035,
+              easing: 'cubic-bezier(.22,1,.36,1)',
+              fill: 'backwards',
+            },
           ),
         );
       });
@@ -81,17 +99,12 @@ export function RouteMotion() {
         animations.current.push(
           panel.animate(
             [
-              { opacity: 0.65, transform: 'translateY(24px) scale(.92)', filter: 'blur(3px)' },
-              { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0)', offset: 0.3 },
-              {
-                opacity: 1,
-                transform: 'translateY(-4px) scale(1)',
-                filter: 'blur(0)',
-                offset: 0.68,
-              },
-              { opacity: 0, transform: 'translateY(-24px) scale(1.04)', filter: 'blur(5px)' },
+              { transform: 'translateY(18px) scale(.97)' },
+              { transform: 'translateY(0) scale(1)', offset: 0.28 },
+              { transform: 'translateY(0) scale(1)', offset: 0.68 },
+              { transform: 'translateY(-12px) scale(.99)' },
             ],
-            { duration: remaining * 0.86, easing: 'cubic-bezier(.22,1,.36,1)' },
+            { duration: remaining, easing: 'cubic-bezier(.22,1,.36,1)' },
           ),
         );
     };
@@ -114,18 +127,14 @@ export function RouteMotion() {
   }, [path]);
   return (
     <div className="route-stage" ref={stage} aria-hidden="true">
-      <div className="transition-ribbon ribbon-lilac" />
-      <div className="transition-ribbon ribbon-peach" />
-      <div className="transition-ribbon ribbon-sky" />
       <div className="transition-panel">
-        <span className="transition-seal">齐</span>
+        <div className="transition-scene">
+          <i className="transition-leaf" />
+          <i className="transition-leaf" />
+          <i className="transition-leaf" />
+        </div>
         <span className="transition-title" ref={title} />
         <span className="transition-description" ref={description} />
-        <div className="transition-dots">
-          <i />
-          <i />
-          <i />
-        </div>
       </div>
     </div>
   );

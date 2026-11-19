@@ -80,7 +80,7 @@ export interface Campaign {
 export interface ModelConnection {
   id: string;
   name: string;
-  adapter: 'deepseek' | 'compatible';
+  adapter: 'managed' | 'compatible';
   baseUrl: string;
   model: string;
   key: string;

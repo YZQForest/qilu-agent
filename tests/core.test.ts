@@ -173,3 +173,73 @@ test('geography covers all sixteen current cities and uses their actual relative
   assert.ok(yantai.position[1] < qingdao.position[1]);
   assert.ok(cities.every((c) => c.path.startsWith('M') && c.path.length > 80));
 });
+
+test('managed proxy reads the server credential, pins low thinking and returns only the answer', async (t) => {
+  const { mkdtemp, writeFile, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const path = await mkdtemp(join(tmpdir(), 'qilu-managed-test-'));
+  const previous = process.env.CREDENTIALS_DIRECTORY;
+  const testCredential = 'fixture-credential-only';
+  await writeFile(join(path, 'deepseek-api-key'), testCredential, { mode: 0o600 });
+  process.env.CREDENTIALS_DIRECTORY = path;
+  t.after(async () => {
+    if (previous === undefined) delete process.env.CREDENTIALS_DIRECTORY;
+    else process.env.CREDENTIALS_DIRECTORY = previous;
+    await rm(path, { recursive: true, force: true });
+  });
+  const messages = [
+    { role: 'system', content: '按资料写待审文案' },
+    { role: 'user', content: '烟台苹果' },
+  ];
+  let upstreamCalls = 0;
+  t.mock.method(globalThis, 'fetch', async (url: string, options: RequestInit) => {
+    upstreamCalls++;
+    assert.equal(url, 'https://api.deepseek.com/chat/completions');
+    assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer ' + testCredential);
+    const payload = JSON.parse(String(options.body));
+    assert.equal(payload.model, 'deepseek-flash');
+    assert.equal(payload.reasoning_effort, 'low');
+    assert.deepEqual(payload.thinking, { type: 'enabled' });
+    return Response.json({
+      choices: [{ message: { content: '烟台苹果待审初稿', reasoning_content: 'private' } }],
+      usage: {},
+    });
+  });
+  const request = (body: unknown) =>
+    new Request('https://qilu.example/api/model', {
+      method: 'POST',
+      headers: { origin: 'https://qilu.example' },
+      body: JSON.stringify(body),
+    });
+  assert.equal((await POST(request({ model: 'caller-model', messages }))).status, 400);
+  assert.equal(
+    (
+      await POST(
+        request({
+          messages: [
+            messages[0],
+            {
+              role: 'user',
+              content: [
+                { type: 'text', text: '识别图片' },
+                {
+                  type: 'image_url',
+                  image_url: { url: 'https://not-an-upload.example/photo.jpg', detail: 'low' },
+                },
+              ],
+            },
+          ],
+        }),
+      )
+    ).status,
+    400,
+  );
+  const response = await POST(request({ messages }));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(await response.json(), {
+    choices: [{ message: { content: '烟台苹果待审初稿' } }],
+  });
+  assert.equal(upstreamCalls, 1);
+});

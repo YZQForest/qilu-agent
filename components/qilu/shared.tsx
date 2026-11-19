@@ -208,7 +208,7 @@ export function ExportButton({ campaign }: { campaign: Campaign }) {
       onClick={() => {
         downloadFile(
           campaign.product.name + '-传播内容.md',
-          `# ${campaign.product.name}\n\n模式：${campaign.mode}；${campaign.reviewed ? '用户已标记审核' : '未人工审核'}\n内容适配检查 为原型辅助指标。\n\n` +
+          `# ${campaign.product.name}\n\n创意草稿 · 尚未定稿；模式：${campaign.mode}\n内容适配检查 为原型辅助指标。\n\n` +
             campaign.platforms
               .map(
                 (p) =>
@@ -216,7 +216,7 @@ export function ExportButton({ campaign }: { campaign: Campaign }) {
               )
               .join('\n\n---\n\n'),
         );
-        toast.success('已导出 Markdown 内容，发布前请核实事实');
+        toast.success('已导出创意草稿，请在工作台复核后定稿');
       }}
     >
       <Download size={14} />

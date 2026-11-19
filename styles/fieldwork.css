@@ -1,0 +1,265 @@
+/* Fieldwork identity. Leave the geographic landing and opening intact. */
+.workspace-main {
+  --text: #272a25;
+  --muted: #58645e;
+  --mint: #963f2d;
+  --emerald: #45736a;
+  --gold: #a36340;
+  --line: #dddbd0;
+  --surface: #fffef9;
+  --surface-raised: #fffef9;
+  color: var(--text);
+  background: #f6f1e5;
+}
+/* A quiet paper rail gives the draft the strongest contrast. */
+.q-sidebar,
+.q-sidebar [data-slot='sidebar-inner'],
+[data-slot='sidebar'][data-mobile='true'] {
+  --sidebar: #eee9dc;
+  --sidebar-foreground: #272a25;
+  background: #eee9dc !important;
+  color: #272a25;
+  border-color: #d8d0bf;
+  backdrop-filter: none;
+}
+.q-sidebar .brand,
+[data-slot='sidebar'][data-mobile='true'] .brand {
+  color: #272a25;
+}
+.q-sidebar .brand :is(b, small),
+[data-slot='sidebar'][data-mobile='true'] .brand :is(b, small) {
+  color: #56594e;
+}
+.q-sidebar-brand .brand-symbol {
+  background: #963f2d;
+  border-color: #963f2d;
+  color: #fff8e9;
+  border-radius: 3px;
+  box-shadow: none;
+}
+.q-nav-button {
+  color: #333a30 !important;
+  height: 43px !important;
+  margin-bottom: 4px;
+  border-radius: 6px !important;
+  font-weight: 640;
+}
+.q-nav-button:hover {
+  background: #e5dfd0 !important;
+}
+.q-nav-button[data-active='true'] {
+  color: #743728 !important;
+  background: #fffaf0 !important;
+  border: 1px solid #d8d0bf !important;
+  box-shadow: inset 3px 0 #963f2d;
+}
+.q-nav-button svg,
+.q-nav-button .nav-help,
+.q-nav-button[data-active='true'] .nav-help {
+  color: #56594e;
+}
+.q-nav-button[data-active='true'] svg {
+  color: #963f2d;
+}
+.q-nav-button i {
+  background: #963f2d;
+}
+.new-task {
+  border: 1px solid #cfc4af;
+  background: #fffaf0;
+  color: #743728;
+  border-radius: 7px;
+  box-shadow: none;
+}
+.new-task:hover {
+  background: #f8f1e3;
+  border-color: #a98068;
+}
+.nav-caption,
+.nav-projects > a,
+.sidebar-bottom,
+.user-card small {
+  color: #56594e;
+}
+.nav-projects {
+  border-color: #d8d0bf;
+}
+.nav-projects > a:hover,
+.sidebar-bottom a:hover {
+  color: #963f2d;
+}
+.nav-projects > a .project-dot {
+  background: #963f2d;
+}
+.sidebar-capability {
+  color: #343a30;
+  background: #e7e8db;
+  border: 1px solid #d3d8cb;
+  border-radius: 7px;
+}
+.sidebar-capability small {
+  color: #505c4f;
+}
+.user-card {
+  color: #343a30;
+  border-color: #d8d0bf;
+}
+.user-card > span {
+  background: #e4d8c5;
+  color: #6e392b;
+  border-color: #d2c4b0;
+}
+.workspace-topbar {
+  background: #f9f7f0ed;
+  border-color: #deddd0;
+  backdrop-filter: blur(14px);
+  color: #3d5048;
+}
+.topbar-indicator,
+.prototype-tag,
+.breadcrumb-root {
+  color: #55645b;
+}
+.topbar-api,
+.prototype-tag {
+  background: #fffdf7;
+  border-color: #dbdbcf;
+  color: #3c584e;
+  border-radius: 7px;
+  box-shadow: none;
+}
+.workspace-content {
+  padding-top: clamp(16px, 1.7vw, 23px);
+}
+.workspace-main .btn,
+.q-dialog .btn {
+  border-radius: 8px;
+  font-weight: 650;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    transform 0.18s;
+}
+.workspace-main .btn.primary,
+.q-dialog .btn.primary,
+.workspace-main .send-button {
+  background: #96422e;
+  border-color: #96422e;
+  color: #fff9f1;
+  box-shadow:
+    inset 0 1px #ffd6bf40,
+    0 2px 4px #5c2d2120;
+}
+.workspace-main .btn.primary:hover,
+.q-dialog .btn.primary:hover,
+.workspace-main .send-button:hover {
+  background: #783421;
+  border-color: #783421;
+}
+.workspace-main .btn.secondary,
+.q-dialog .btn.secondary {
+  background: #fffcf6;
+  border: 1px solid #d9d9cb;
+  color: #344c42;
+  box-shadow: none;
+}
+.workspace-main .btn.secondary:hover,
+.q-dialog .btn.secondary:hover {
+  border-color: #91a395;
+  background: #f1f4ec;
+}
+.workspace-main .btn:disabled:hover {
+  transform: none;
+}
+.workspace-main :where(.eyebrow, .section-label, .text-link) {
+  color: #44665b;
+}
+.workspace-main :is(.page-heading h1, .workspace-welcome h1) {
+  font-family: 'Songti SC', 'Noto Serif CJK SC', SimSun, Georgia, serif;
+  color: #263a33;
+  font-weight: 770;
+  letter-spacing: -0.04em;
+}
+.workspace-main .workspace-welcome h1 span {
+  color: #98412e;
+}
+.workspace-main
+  :is(
+    .composer,
+    .flow-panel,
+    .editor-panel,
+    .radar-card,
+    .evaluation-overview,
+    .review-result,
+    .capability-card,
+    .case-card,
+    .routing-card,
+    .privacy-card,
+    .studio-controls,
+    .studio-result,
+    .settings-panel,
+    .transparency-grid > section,
+    .campaign-insights
+  ) {
+  background: #fffef8;
+  border: 1px solid #dddbd0;
+  box-shadow: 0 3px 12px #3f392309;
+  border-radius: 13px;
+}
+.workspace-main
+  :is(
+    .q-tabs,
+    .strategy-strip,
+    .model-connection,
+    .connection-row,
+    .shot-card,
+    .before-after > div,
+    .reflection-summary,
+    .brief-box
+  ) {
+  background: #f5f4eb;
+  border-color: #dcded1;
+}
+.workspace-main :is(.q-tabs [data-state='active'], .platform-tabs > a.active) {
+  background: #e2ebe1;
+  color: #34564b;
+  border-color: #b7c6b7;
+}
+.workspace-main
+  :is(
+    .editor-field textarea,
+    .model-input input,
+    .model-input select,
+    .shot-card textarea,
+    .shot-card input
+  ) {
+  background: #fffef8;
+  border-color: #d8dbcf;
+  color: #263a33;
+}
+.q-home .home-entry {
+  color: #74402e;
+}
+.q-home .btn.primary {
+  background: #96422e;
+  border-color: #96422e;
+  color: #fff9f0;
+}
+.q-home .btn.primary:hover {
+  background: #763721;
+}
+.transition-panel {
+  color: #283c35;
+  background: #f8f5e8dc;
+  border-color: #fffdf2;
+}
+.transition-seal {
+  color: #fff4e6;
+  background: #a74b35;
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-main .btn,
+  .production-options label {
+    transition: none;
+  }
+}

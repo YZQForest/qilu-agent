@@ -1,272 +1,255 @@
 'use client';
 import Link from '@/components/qilu/link';
-import { useState, useSyncExternalStore } from 'react';
-import { ArrowUpRight, ArrowRight, Menu, X } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  FileText,
+  MapPin,
+  ShieldCheck,
+} from 'lucide-react';
 import { Brand } from './brand';
 import { Opening } from './opening';
 import { ShandongMap } from './shandong-map';
-import { HomeActivity } from './home-activity';
 import { cities } from '@/features/geography/shandong';
-import { cityProducts, geographySource } from '@/features/geography/catalog';
+import { cityArchives, cityProducts, geographySource } from '@/features/geography/catalog';
 import { products, platforms, platformIds } from '@/features/catalog';
-import { readDrafts, readServerDrafts, subscribeDrafts } from '@/stores/drafts';
+
+const featured = products.find((product) => product.id === 'yantai-apple')!;
+
 export default function Home() {
-  const [selected, setSelected] = useState('370600');
-  const [search, setSearch] = useState('');
-  const [menu, setMenu] = useState(false);
-  const campaigns = useSyncExternalStore(subscribeDrafts, readDrafts, readServerDrafts);
-  const city = cities.find((c) => c.id === selected)!;
-  const cases = products.filter((p) => (cityProducts[selected] || []).includes(p.id));
-  const visibleCities = cities.filter((c) => c.name.includes(search));
+  const [selected, setSelected] = useState('');
+  const city = cities.find((entry) => entry.id === selected);
+  const archive = cityArchives[selected];
+  const cases = products.filter((product) => (cityProducts[selected] || []).includes(product.id));
+  const newTask = city ? '/app?city=' + encodeURIComponent(city.name) : '/app';
+  const others = products.filter((product) => product.id !== featured.id);
   return (
-    <main className="q-home">
+    <main className="q-home atlas-home">
       <Opening />
-      <header className="home-nav">
+      <header className="atlas-nav atlas-shell">
         <Brand />
-        <nav aria-label="首页导航" className={menu ? 'is-open' : ''} onClick={() => setMenu(false)}>
-          <Link href="/">首页</Link>
-          <a href="#geography">齐鲁地图</a>
-          <a href="#platforms">平台矩阵</a>
-          <Link href="/models">模型 API</Link>
+        <nav aria-label="首页导航">
+          <a href="#geography">山东地图</a>
+          <a href="#cases">产地故事</a>
+          <Link href="/app" className="atlas-nav-entry">
+            进入工作台 <ArrowUpRight size={15} />
+          </Link>
         </nav>
-        <Link className="home-entry" href="/app">
-          进入创作空间 <ArrowUpRight size={15} />
-        </Link>
-        <button
-          className="mobile-menu"
-          aria-label={menu ? '收起菜单' : '展开菜单'}
-          aria-expanded={menu}
-          onClick={() => setMenu(!menu)}
-        >
-          {menu ? <X /> : <Menu />}
-        </button>
       </header>
-      <section className="home-hero">
-        <div className="hero-editorial">
-          <span className="folio">
-            <i /> 从田野出发 · 向世界表达
+      <section className="atlas-hero atlas-shell" aria-label="齐鲁产地档案">
+        <div className="atlas-intro">
+          <span className="atlas-kicker">
+            <i /> 山东 · 十六市风物档案
           </span>
           <h1>
-            把齐鲁风物，
+            齐鲁风物，
             <br />
-            <em>讲给不同的人</em>
-            <span>。</span>
+            <em>从产地写起。</em>
           </h1>
-          <p>从一份农产品资料，整理出适合短视频、社交与淘宝的内容。AI 帮你改表达，你来确认事实。</p>
-          <div className="hero-actions">
-            <Link className="btn primary" href="/app">
-              开始创作 <ArrowUpRight size={17} />
+          <p>填一次品种、产地和品质，写出五种用途的文案。每一份都能核对事实，确认后再定稿。</p>
+          <div className="atlas-actions">
+            <Link className="atlas-primary" href="/app">
+              开始写文案 <ArrowUpRight size={17} />
             </Link>
-            <a className="btn secondary" href="#geography">
-              探索齐鲁风物 <ArrowRight size={16} />
-            </a>
+            <Link className="atlas-quiet" href="/app?demo=1">
+              体验评审示例 <ArrowRight size={15} />
+            </Link>
           </div>
-          <div className="hero-footnote">一份资料 / 六个平台 / 可解释的内容检查</div>
+          <a className="atlas-scroll" href="#cases">
+            <ArrowDown size={14} /> 阅读产地故事
+          </a>
         </div>
-        <div className="hero-harvest">
-          <div className="harvest-circle" aria-hidden="true" />
-          <div className="harvest-photo">
-            <img src="/yantai-apples.jpg" alt="苹果创意视觉，AI 插画，非产品实拍" />
-            <span>灵感视觉 · AI 插画</span>
-          </div>
-          <div className="harvest-map">
-            <div className="harvest-map-heading">
-              <span>齐鲁风物地图</span>
-              <small>16 CITIES / SHANDONG</small>
-            </div>
-            <ShandongMap selected={selected} onSelect={setSelected} />
-            <div className="harvest-map-caption" aria-live="polite">
-              <strong>{city.name}</strong>
-              <span>{cases.length ? cases.map((p) => p.name).join('、') : '等待补充真实资料'}</span>
-              <a href="#geography">探索这座城 ↗</a>
-            </div>
-          </div>
-          <span className="harvest-stamp" aria-hidden="true">
-            生于齐鲁
-            <br />
-            传向四方
-          </span>
-          <div className="harvest-tag">
-            <i /> 从产地故事，到每个人的日常
-          </div>
-        </div>
-      </section>
-      <div className="home-overview">
-        <span>齐鲁内容工作室</span>
-        <div>
-          <b>16</b> 座城市
-        </div>
-        <div>
-          <b>{products.length}</b> 种齐鲁风物
-        </div>
-        <div>
-          <b>{platformIds.length}</b> 种平台结构
-        </div>
-        <div>
-          <b>{campaigns.length}</b> 个本地项目
-        </div>
-        <a href="#activity">查看创作记录 ↘</a>
-      </div>
-      <section className="home-section geography-section" id="geography">
-        <div className="section-intro">
-          <span className="folio">01 / 从产地开始</span>
-          <h2>
-            先认识风物，
-            <br />
-            再选择表达。
-          </h2>
-          <p>沿着十六座城市，发现产地与风物。选择一座城，开启你的下一份内容。</p>
-          <label className="city-search">
-            <span>搜索城市</span>
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="输入城市名称"
-            />
-          </label>
-          <div className="city-picker" role="group" aria-label="选择山东城市">
-            {visibleCities.map((c) => (
-              <button key={c.id} aria-pressed={c.id === selected} onClick={() => setSelected(c.id)}>
-                {c.name}
-              </button>
-            ))}
-            {!visibleCities.length && <p>没有匹配的城市，试试其他名称。</p>}
-          </div>
-        </div>
-        <div className="geography-detail">
-          <ShandongMap selected={selected} onSelect={setSelected} />
-          <div className="city-dossier" aria-live="polite">
+        <figure className="atlas-plate" id="geography">
+          <div className="atlas-plate-header">
             <div>
-              <span className="folio">城市资料 / {selected}</span>
-              <h3>{city.name}</h3>
-              <p>
-                {cases.length ? `${cases.length} 种已收录风物` : '暂无收录产品，等待补充真实资料'}
-              </p>
+              <h2>山东风物图</h2>
+              <small>十六市 · 产地索引</small>
             </div>
-            <div>
-              {cases.map((p) => (
-                <Link
-                  className="dossier-link"
-                  key={p.id}
-                  href={'/app?city=' + encodeURIComponent(city.name)}
-                >
-                  <strong>{p.name}</strong>
-                  <span>
-                    以此为灵感创作 <ArrowUpRight size={14} />
-                  </span>
-                </Link>
-              ))}
-              <Link className="text-link" href={'/app?city=' + encodeURIComponent(city.name)}>
-                为{city.name}创建任务 →
-              </Link>
-            </div>
+            <label className="atlas-select">
+              <span className="sr-only">查看地市</span>
+              <select value={selected} onChange={(event) => setSelected(event.target.value)}>
+                <option value="">全省概览</option>
+                {cities.map((entry) => (
+                  <option key={entry.id} value={entry.id}>
+                    {entry.name}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
-          <details className="map-source">
-            <summary>地图与数据来源</summary>
-            <p>{geographySource.note} 资料案例由项目提供；未接入平台统计接口。</p>
-            <a href={geographySource.url} target="_blank" rel="noreferrer">
-              {geographySource.name} · 获取日期 {geographySource.fetchedAt} ↗
-            </a>
-          </details>
-        </div>
-      </section>
-      <section className="home-section platform-section" id="platforms">
-        <div className="section-intro">
-          <span className="folio">02 / 平台矩阵</span>
-          <h2>
-            同一份产品，
-            <br />
-            六种沟通任务。
-          </h2>
-          <p>
-            内容结构、镜头节奏和用户行动随平台改变。选择你的传播方向，再从自己的产品资料开始创作。
-          </p>
-        </div>
-        <div className="platform-ledger">
-          {platformIds.map((id, i) => (
-            <Link className="platform-ledger-row" key={id} href={'/app?platform=' + id}>
-              <span className="ledger-index">0{i + 1}</span>
-              <span className="ledger-brand" style={{ color: platforms[id].color }}>
-                {platforms[id].short}
-              </span>
-              <div>
-                <h3>{platforms[id].name}</h3>
-                <p>{platforms[id].format}</p>
+          <ShandongMap selected={selected} onSelect={setSelected} atlas />
+          <figcaption className="atlas-plate-caption" aria-live="polite">
+            {archive ? (
+              <div className="atlas-city-file" key={selected}>
+                {archive.photo && (
+                  <figure>
+                    <img
+                      src={archive.photo.path}
+                      alt={archive.photo.alt}
+                      width={152}
+                      height={105}
+                    />
+                    <figcaption>
+                      <a href={archive.photo.original} target="_blank" rel="noreferrer">
+                        {archive.photo.author}
+                      </a>
+                      {' · '}
+                      <a
+                        href={`https://creativecommons.org/licenses/by-sa/${archive.photo.license}/`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        CC BY-SA {archive.photo.license}
+                      </a>
+                      {' · 缩放裁切'}
+                    </figcaption>
+                  </figure>
+                )}
+                <div>
+                  <span>{archive.place}</span>
+                  <strong>{archive.product}</strong>
+                  <p>{archive.description}</p>
+                  <a
+                    className="atlas-record-source"
+                    href={archive.source.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {archive.source.name} <ArrowUpRight size={12} />
+                  </a>
+                </div>
               </div>
-              <span className="ledger-focus">{platforms[id].focus}</span>
-              <ArrowUpRight size={18} />
+            ) : (
+              <div className="atlas-city-empty">
+                <strong>{city ? city.name : '山东 · 十六市'}</strong>
+                <span>
+                  {city
+                    ? '可从这里新建产品，地市会自动填入。'
+                    : '选择一座城市，查看产地资料或开始填写产品。'}
+                </span>
+              </div>
+            )}
+            {city && (
+              <div className="atlas-city-actions">
+                {cases[0] && (
+                  <Link href={'/campaign/' + cases[0].id}>
+                    看案例 <ArrowUpRight size={13} />
+                  </Link>
+                )}
+                <Link href={newTask}>
+                  {archive ? `从${city.name}写起` : '新建产品'} <ArrowUpRight size={13} />
+                </Link>
+              </div>
+            )}
+          </figcaption>
+          <details className="atlas-source">
+            <summary>地图来源</summary>
+            <p>
+              {geographySource.note}{' '}
+              <a href={geographySource.url} target="_blank" rel="noreferrer">
+                {geographySource.name}
+              </a>
+            </p>
+          </details>
+        </figure>
+      </section>
+      <ol className="atlas-ledger atlas-shell" aria-label="创作流程">
+        <li>
+          <span>01</span>
+          <div>
+            <b>填产品资料</b>
+            <small>产地、品种与品质</small>
+          </div>
+          <FileText size={17} />
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <b>写五类初稿</b>
+            <small>电商、包装、口播、溯源、推介</small>
+          </div>
+          <BookOpen size={17} />
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <b>人工确认定稿</b>
+            <small>核实事实、修改、导出</small>
+          </div>
+          <ShieldCheck size={17} />
+        </li>
+      </ol>
+      <section className="atlas-stories atlas-shell" id="cases">
+        <div className="atlas-section-title">
+          <div>
+            <span className="atlas-kicker">
+              <i /> 风物档案 / 01
+            </span>
+            <h2>从一份产地故事开始。</h2>
+          </div>
+          <Link href="/cases" className="atlas-quiet">
+            查看案例索引 <ArrowUpRight size={16} />
+          </Link>
+        </div>
+        <div className="atlas-story-grid">
+          <Link className="atlas-feature" href={'/campaign/' + featured.id}>
+            <figure>
+              <img src="/yantai-apples.jpg" alt="苹果创意视觉，非果园实拍" loading="lazy" />
+              <figcaption>AI 创意图 · 非实拍</figcaption>
+            </figure>
+            <div className="atlas-feature-copy">
+              <small>精选案例 · 烟台</small>
+              <h3>一颗苹果，六种表达。</h3>
+              <p>从同一份产品资料出发，看不同平台怎么写。</p>
+              <span>
+                阅读案例 <ArrowUpRight size={16} />
+              </span>
+            </div>
+          </Link>
+          <div className="atlas-story-index">
+            <p className="atlas-kicker">产地索引</p>
+            {others.map((product, index) => (
+              <Link key={product.id} href={'/campaign/' + product.id}>
+                <small>{String(index + 2).padStart(2, '0')}</small>
+                <span>
+                  <strong>{product.name}</strong>
+                  <small>
+                    <MapPin size={12} /> {product.origin}
+                  </small>
+                </span>
+                <ArrowUpRight size={16} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="atlas-platforms atlas-shell" id="platforms">
+        <div>
+          <span className="atlas-kicker">
+            <i /> 传播工具 / 02
+          </span>
+          <h2>写给不同平台的人。</h2>
+          <p>从六种平台结构中选一个，直接开始草稿。</p>
+        </div>
+        <div className="atlas-platform-list">
+          {platformIds.map((id) => (
+            <Link key={id} href={'/platform-creation?platform=' + id}>
+              <span>{platforms[id].name}</span>
+              <small>{platforms[id].format}</small>
+              <ArrowUpRight size={15} />
             </Link>
           ))}
         </div>
       </section>
-      <HomeActivity campaigns={campaigns} />
-      <section className="home-section assistant-section">
-        <div className="section-intro">
-          <span className="folio">04 / 内容判断</span>
-          <h2>
-            先看哪里不足，
-            <br />
-            再决定怎么改。
-          </h2>
-          <p>检查内容结构、信息依据与行动引导。分数仅反映文本规则符合度，不预测传播效果。</p>
-        </div>
-        <div className="assistant-body">
-          <span className="folio">从事实，到更好的表达</span>
-          <h3>
-            创意可以大胆，
-            <br />
-            每一句事实都有依据。
-          </h3>
-          <div className="assistant-finding">
-            <span>01</span>
-            <div>
-              <strong>整理产品资料</strong>
-              <p>产地、规格、真实卖点，由你提供。</p>
-            </div>
-          </div>
-          <div className="assistant-finding">
-            <span>02</span>
-            <div>
-              <strong>生成平台内容</strong>
-              <p>根据阅读习惯，调整镜头、语言与行动引导。</p>
-            </div>
-          </div>
-          <div className="assistant-finding">
-            <span>03</span>
-            <div>
-              <strong>检查，再完善</strong>
-              <p>看清结构缺口与待核实信息，修改后再发布。</p>
-            </div>
-          </div>
-          <Link className="btn primary" href="/app">
-            开始自己的创作 <ArrowUpRight size={15} />
-          </Link>
-        </div>
-      </section>
-      <section className="home-demo-entry">
-        <div>
-          <span className="folio">先熟悉，再开始</span>
-          <h2>想先走一遍创作流程？</h2>
-          <p>进入独立的示例体验，了解产品资料如何变成六平台内容。</p>
-        </div>
-        <Link className="btn secondary" href="/cases">
-          进入 Demo 示例体验 <ArrowRight size={17} />
-        </Link>
-      </section>
-      <section className="home-final">
-        <span className="folio">从资料到内容</span>
-        <h2>你的下一份齐鲁好物是什么？</h2>
-        <Link className="btn primary" href="/app">
-          创建传播任务 <ArrowUpRight size={18} />
-        </Link>
-      </section>
-      <footer className="home-footer">
+      <footer className="atlas-footer atlas-shell">
         <Brand />
-        <span>产品资料需核实 · AI 内容需审核</span>
-        <div className="footer-links">
-          <Link href="/models">配置模型 API ↗</Link>
-          <Link href="/transparency">数据与 AI 使用说明 ↗</Link>
-        </div>
+        <span>资料由人核实 · 文案由人定稿</span>
+        <Link href="/transparency">
+          数据与 AI 使用说明 <ArrowUpRight size={14} />
+        </Link>
       </footer>
     </main>
   );

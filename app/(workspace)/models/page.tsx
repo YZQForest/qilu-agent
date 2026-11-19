@@ -1,2 +1,5 @@
-import ModelsPage from '@/components/qilu/models-page';
-export default ModelsPage;
+import { redirect } from 'next/navigation';
+
+export default function ModelsPage() {
+  redirect('/app');
+}

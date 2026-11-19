@@ -6,7 +6,6 @@ import {
   LayoutGrid,
   Layers3,
   ScanLine,
-  Orbit,
   Settings2,
   ArrowUpRight,
   Plus,
@@ -14,6 +13,7 @@ import {
   PanelLeft,
   ChevronRight,
   Command,
+  History,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -35,14 +35,21 @@ const nav = [
     title: '智能体工作台',
     en: 'WORKSPACE',
     icon: Sparkles,
-    help: '介绍产品，生成内容',
+    help: '填资料、写初稿、审定稿',
+  },
+  {
+    href: '/platform-creation',
+    title: '跨平台创作',
+    en: 'PLATFORMS',
+    icon: LayoutGrid,
+    help: '为六个平台准备草稿',
   },
   {
     href: '/studio',
     title: '创意工作室',
     en: 'STUDIO',
     icon: Layers3,
-    help: '写文案、做图、准备视频',
+    help: '文案、配图和拍摄方案',
   },
   {
     href: '/evaluation',
@@ -52,11 +59,11 @@ const nav = [
     help: '看看哪里还需要改',
   },
   {
-    href: '/models',
-    title: '模型 API 配置',
-    en: 'MODEL HUB',
-    icon: Orbit,
-    help: '连接自己的 AI 服务',
+    href: '/history',
+    title: '历史任务',
+    en: 'HISTORY',
+    icon: History,
+    help: '找回本机稿件',
   },
   {
     href: '/cases',
@@ -72,7 +79,7 @@ function Navigation() {
   const closeOnNavigation = (event: React.MouseEvent) => {
     if ((event.target as Element).closest('a')) setOpenMobile(false);
   };
-  const { campaigns, connections } = useWorkspace();
+  const { campaigns } = useWorkspace();
   return (
     <Sidebar className="q-sidebar">
       <SidebarHeader className="q-sidebar-brand" onClick={closeOnNavigation}>
@@ -82,7 +89,7 @@ function Navigation() {
         <Link href="/app" className="new-task">
           <Plus size={15} /> 发起新任务 <span>↗</span>
         </Link>
-        <p className="nav-caption">创作空间 / WORKSPACE</p>
+        <p className="nav-caption">创作与复核</p>
         <SidebarMenu>
           {nav.map((item) => (
             <SidebarMenuItem key={item.href}>
@@ -101,7 +108,7 @@ function Navigation() {
         </SidebarMenu>
         <div className="nav-projects">
           <p className="nav-caption">
-            最近项目 <span>{campaigns.length.toString().padStart(2, '0')}</span>
+            跨平台项目 <span>{campaigns.length.toString().padStart(2, '0')}</span>
           </p>
           <Link href="/campaign/yantai-apple">
             <span className="project-dot" /> 烟台苹果 · 跨平台传播
@@ -118,14 +125,10 @@ function Navigation() {
         </div>
       </SidebarContent>
       <SidebarFooter onClick={closeOnNavigation}>
-        <Link href="/models" className="sidebar-capability">
-          <span className="status-dot" />{' '}
-          {connections.length ? '真实模型已连接' : '连接你的模型 API'}
-          <small>
-            {connections.length ? '模型增强 · 随时切换' : '服务地址 · 模型 · API Key'}
-            <ArrowUpRight size={13} />
-          </small>
-        </Link>
+        <div className="sidebar-capability">
+          <span className="status-dot" /> AI 写作助手
+          <small>打开即可创作，定稿由你确认</small>
+        </div>
         <div className="sidebar-bottom">
           <Link href="/settings">
             <Settings2 size={15} />
@@ -175,11 +178,8 @@ function WorkspaceFrame({ children }: { children: React.ReactNode }) {
           </div>
           <div>
             <span className="topbar-indicator">
-              <i /> 本地草稿自动保存
+              <i /> 稿件保存在本机
             </span>
-            <Link href="/models" className="topbar-api">
-              <Orbit size={14} /> 配置模型 API
-            </Link>
             <Link href="/transparency" className="prototype-tag">
               使用说明 <ArrowUpRight size={11} />
             </Link>

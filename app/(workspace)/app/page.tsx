@@ -1,2 +1,2 @@
-import WorkspacePage from '@/components/qilu/workspace-page';
-export default WorkspacePage;
+import ProductionPage from '@/components/qilu/production-page';
+export default ProductionPage;

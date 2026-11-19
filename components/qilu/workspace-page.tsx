@@ -116,7 +116,7 @@ export default function WorkspacePage() {
         );
         task += '\n图片理解：' + result.text;
         if (result.source === 'fallback')
-          toast.info('未连接视觉模型，照片已保留在素材区；本次以文字资料执行');
+          toast.info('照片暂未识别，素材已保留；本次按文字资料创作');
       }
       const result = await runAgent({
         brief: task,
@@ -281,11 +281,7 @@ export default function WorkspacePage() {
         </div>
         <div className="workspace-note">
           <Sparkles size={13} />
-          <span>
-            {connections.length
-              ? '已连接 AI，将使用你的产品资料创作。服务暂不可用时会明确提示。'
-              : '尚未连接 AI：现在可体验示例内容。连接自己的模型后，才能生成真实 AI 内容。'}
-          </span>
+          <span>DeepSeek 会根据你提交的产品资料起草。服务暂不可用时会提供示例草稿。</span>
         </div>
       </section>
       <FlowPanel events={events} busy={busy} />
@@ -295,9 +291,7 @@ export default function WorkspacePage() {
             <Sparkles size={18} className="inline-icon" /> 让好物找到合适的表达
           </DialogTitle>
           <DialogDescription>
-            {connections.length
-              ? '根据你的描述推荐发布平台。开始创作后会使用已连接的 AI。'
-              : '示例建议：根据你的描述，推荐以下发布平台。'}
+            根据你的描述推荐发布平台。开始创作后由 DeepSeek 起草。
           </DialogDescription>
           <div className="plan-summary">
             <p>

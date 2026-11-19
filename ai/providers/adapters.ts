@@ -8,8 +8,8 @@ export const chatAdapter: ProviderAdapter = {
       request.signal ?? new AbortController().signal,
       AbortSignal.timeout(connection.timeout),
     ]);
-    const deepseek = connection.adapter === 'deepseek';
-    const endpoint = deepseek
+    const managed = connection.adapter === 'managed';
+    const endpoint = managed
       ? '/api/model'
       : connection.baseUrl.replace(/\/$/, '') + '/chat/completions';
     const messages = [
@@ -24,7 +24,10 @@ export const chatAdapter: ProviderAdapter = {
         content: request.image
           ? [
               { type: 'text', text: request.prompt },
-              { type: 'image_url', image_url: { url: request.image } },
+              {
+                type: 'image_url',
+                image_url: { url: request.image, ...(managed ? { detail: 'low' } : {}) },
+              },
             ]
           : request.prompt,
       },
@@ -34,15 +37,14 @@ export const chatAdapter: ProviderAdapter = {
       signal: abort,
       headers: {
         'Content-Type': 'application/json',
-        ...(deepseek ? {} : { Authorization: `Bearer ${connection.key}` }),
+        ...(managed ? {} : { Authorization: `Bearer ${connection.key}` }),
       },
       body: JSON.stringify(
-        deepseek
-          ? { key: connection.key, model: connection.model, messages }
-          : { model: connection.model, messages, stream: false },
+        managed ? { messages } : { model: connection.model, messages, stream: false },
       ),
     });
     if (!response.ok) {
+      if (managed) throw new Error('创作服务暂不可用，请稍后重试');
       const errors: Record<number, string> = {
         401: 'API Key 无效，请重新连接',
         403: '服务无权限，请检查账户权限',

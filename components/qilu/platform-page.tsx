@@ -154,7 +154,9 @@ export default function PlatformPage({
           className="btn secondary"
           onClick={async () => {
             try {
-              await navigator.clipboard.writeText(contentText(content));
+              await navigator.clipboard.writeText(
+                '【创意草稿 · 尚未定稿】\n' + contentText(content),
+              );
               toast.success('内容已复制');
             } catch {
               toast.error('剪贴板不可用，请使用导出按钮');
@@ -162,7 +164,7 @@ export default function PlatformPage({
           }}
         >
           <Copy size={13} />
-          复制内容
+          复制草稿
         </button>
       </div>
       <div className="platform-tabs">
@@ -323,18 +325,21 @@ export default function PlatformPage({
                 <button
                   className="btn secondary"
                   onClick={() =>
-                    downloadFile(`${campaign.product.name}-${info.name}.md`, contentText(content))
+                    downloadFile(
+                      `${campaign.product.name}-${info.name}-草稿.md`,
+                      '【创意草稿 · 尚未定稿】\n' + contentText(content),
+                    )
                   }
                 >
                   <FileText size={13} />
-                  导出当前平台内容
+                  下载当前平台草稿
                 </button>
               </div>
             </TabsContent>
             <TabsContent value="visual">
               <div className="visual-plan">
                 <div className="section-label">
-                  CREATIVE DIRECTION <span>根据已连接的 AI 生成，未连接时提供制作说明</span>
+                  CREATIVE DIRECTION <span>为配图和视频准备制作说明</span>
                 </div>
                 {['douyin', 'kuaishou', 'bilibili'].includes(id) ? (
                   <div className="video-placeholder">
@@ -386,9 +391,6 @@ export default function PlatformPage({
                   >
                     <ImageIcon size={14} />
                     前往创意工作室
-                  </Link>
-                  <Link href="/models" className="btn secondary">
-                    连接图片或视频 AI <ArrowUpRight size={13} />
                   </Link>
                 </div>
               </div>
@@ -474,14 +476,14 @@ export default function PlatformPage({
       <Dialog open={promptOpen} onOpenChange={setPromptOpen}>
         <DialogContent className="q-dialog">
           <DialogTitle>图片制作说明</DialogTitle>
-          <DialogDescription>未连接图片模型时，使用此方案继续制作。</DialogDescription>
+          <DialogDescription>根据制作说明准备图片，再核对产品外观与包装。</DialogDescription>
           <p className="prompt-box">{content.imagePrompt}</p>
           <Link
             onClick={() => setPromptOpen(false)}
             href={'/studio?campaign=' + campaignId + '&platform=' + id}
             className="btn primary"
           >
-            修改风格 / 生成图片 <ArrowUpRight size={14} />
+            修改风格 / 生成配图方案 <ArrowUpRight size={14} />
           </Link>
         </DialogContent>
       </Dialog>

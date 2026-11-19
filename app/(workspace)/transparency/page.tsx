@@ -1,4 +1,3 @@
-import Link from '@/components/qilu/link';
 import { ArrowUpRight, Sprout, ShieldCheck, Workflow, UserRound } from 'lucide-react';
 import { PageHeading } from '@/components/qilu/shared';
 import { stages } from '@/features/catalog';
@@ -27,8 +26,8 @@ export default function Transparency() {
           <Workflow />
           <h3>AI 与规则引擎负责什么</h3>
           <p>
-            主 Orchestrator 协调产品理解、平台规划、内容生成、规则评价与一轮反思优化。Demo
-            使用本地规则与模板；连接后由模型承担文本生成与已检测的能力。
+            智能体协调产品理解、平台规划、内容生成和改稿。DeepSeek
+            负责写作，规则检查和人工复核独立进行。
           </p>
         </article>
         <article>
@@ -73,19 +72,15 @@ export default function Transparency() {
           </dd>
           <dt>运行时模型</dt>
           <dd>
-            默认没有真实模型调用。DeepSeek
-            文本接口已实现，连接须通过实际请求测试；自定义兼容服务由用户配置后检测。查看当前启用连接：
-            <Link href="/models">AI 能力中心 ↗</Link>。
+            网站使用 DeepSeek
+            起草、润色、理解照片，并编写图片与视频制作方案。模型暂不可用时可继续体验本地模板。
           </dd>
           <dt>能力边界</dt>
+          <dd>图片和视频入口输出可编辑的制作方案，不生成成品。规则检查与人工复核仍独立进行。</dd>
+          <dt>资料与草稿</dt>
           <dd>
-            图片与视觉能力为可选增强，未提供 Key 的情况下不声称已调用成功。视频只提供脚本和
-            Prompt，尚未接入真实视频服务。自定义兼容服务需要允许浏览器跨域请求。
-          </dd>
-          <dt>隐私与储存</dt>
-          <dd>
-            API Key
-            仅保留在页面内存，不写入数据库与应用日志。本地草稿保存在浏览器，可在设置中导出与清除。照片和原始文字附件只保留于本次会话；已用于生成的文字可能保留在项目需求中。
+            你提交给 AI 创作的产品信息与照片会发送给 DeepSeek
+            处理。草稿和复核历史保存在当前浏览器；原始附件仅在本次会话保留。
           </dd>
           <dt>地图与统计来源</dt>
           <dd>
@@ -101,7 +96,7 @@ export default function Transparency() {
             >
               DeepSeek Chat Completions 官方文档 <ArrowUpRight size={12} className="inline-icon" />
             </a>
-            。2026-10-06 开发时核验；模型可在高级设置调整，不把服务商能力视为永久不变。
+            。
           </dd>
         </dl>
       </section>

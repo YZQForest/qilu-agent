@@ -1,5 +1,4 @@
 'use client';
-import Link from '@/components/qilu/link';
 import { useSyncExternalStore } from 'react';
 import { subscribeMotion, readMotion, writeMotion } from '@/stores/preferences';
 import { Switch } from '@/components/ui/switch';
@@ -20,28 +19,15 @@ import { toast } from 'sonner';
 import { exportLegacyDrafts } from '@/stores/drafts';
 import { Download, ShieldCheck, Trash2 } from 'lucide-react';
 export default function SettingsPage() {
-  const { campaigns, clearDrafts, connections, setConnections } = useWorkspace();
+  const { campaigns, clearDrafts } = useWorkspace();
   const reduced = useSyncExternalStore(subscribeMotion, readMotion, () => false);
   return (
     <>
       <PageHeading
         eyebrow="MADE TO FEEL RIGHT."
         title="使用设置"
-        description="调整创作体验，管理当前设备上的草稿与连接。"
+        description="调整创作体验，管理当前设备上的草稿。"
       />
-      <section className="api-settings-callout">
-        <div>
-          <span className="section-label">MODEL CONNECTION</span>
-          <h2>模型 API 配置</h2>
-          <p>
-            填写服务地址、模型 ID 与 API Key，检测连接后即可用于创作。当前已连接{' '}
-            {connections.length} 个服务。
-          </p>
-        </div>
-        <Link className="btn primary" href="/models">
-          配置 API 与模型 →
-        </Link>
-      </section>
       <div className="settings-panel">
         <h2>体验偏好</h2>
         <div className="setting-row">
@@ -61,8 +47,7 @@ export default function SettingsPage() {
           <div>
             <strong>本地草稿</strong>
             <p>
-              {campaigns.length} 个项目保存在当前浏览器，不会同步到其他设备。素材与模型密钥
-              不随草稿导出。
+              {campaigns.length} 个项目保存在当前浏览器，不会同步到其他设备。原始素材不随草稿导出。
             </p>
           </div>
           <button
@@ -99,22 +84,6 @@ export default function SettingsPage() {
           >
             <Download size={14} />
             导出旧版备份
-          </button>
-        </div>
-        <div className="setting-row">
-          <div>
-            <strong>当前页面的 AI 连接</strong>
-            <p>{connections.length} 个连接。API Key 仅在页面内存中，刷新或关闭页面后清除。</p>
-          </div>
-          <button
-            disabled={!connections.length}
-            className="btn secondary"
-            onClick={() => {
-              setConnections([]);
-              toast.success('所有 Key 已从内存中移除');
-            }}
-          >
-            断开所有连接
           </button>
         </div>
         <div className="setting-row">

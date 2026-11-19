@@ -1,19 +1,21 @@
 'use client';
 import { cities } from '@/features/geography/shandong';
-import { cityProducts } from '@/features/geography/catalog';
+import { cityArchives, cityProducts } from '@/features/geography/catalog';
 export function ShandongMap({
   selected = '370600',
   onSelect,
   decorative = false,
+  atlas = false,
 }: {
   selected?: string;
   onSelect?: (id: string) => void;
   decorative?: boolean;
+  atlas?: boolean;
 }) {
   return (
     <svg
-      className={'shandong-map' + (decorative ? ' decorative' : '')}
-      viewBox="0 0 760 460"
+      className={'shandong-map' + (decorative ? ' decorative' : '') + (atlas ? ' atlas-map' : '')}
+      viewBox={atlas ? '24 4 714 404' : '0 0 760 460'}
       aria-label={decorative ? undefined : '山东省十六市行政区划地图'}
       aria-hidden={decorative || undefined}
     >
@@ -25,45 +27,47 @@ export function ShandongMap({
           <path key={x} d={`M${x} 10V435`} />
         ))}
       </g>
-      {cities.map((city) => (
-        <path
-          key={city.id}
-          className={'city-boundary' + (!decorative && city.id === selected ? ' selected' : '')}
-          d={city.path}
-          role={decorative ? undefined : 'button'}
-          tabIndex={decorative ? undefined : 0}
-          aria-label={
-            decorative
-              ? undefined
-              : `${city.name}，${cityProducts[city.id]?.length || 0} 份产品资料`
-          }
-          aria-pressed={decorative ? undefined : city.id === selected}
-          onClick={decorative ? undefined : () => onSelect?.(city.id)}
-          onKeyDown={
-            decorative
-              ? undefined
-              : (event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onSelect?.(city.id);
+      {cities.map((city) => {
+        const details = atlas
+          ? cityArchives[city.id]
+            ? '已收录产地档案'
+            : '可新建产品'
+          : `${cityProducts[city.id]?.length || 0} 份产品资料`;
+        return (
+          <path
+            key={city.id}
+            className={'city-boundary' + (!decorative && city.id === selected ? ' selected' : '')}
+            d={city.path}
+            role={decorative ? undefined : 'button'}
+            tabIndex={decorative ? undefined : 0}
+            aria-label={decorative ? undefined : `${city.name}，${details}`}
+            aria-pressed={decorative ? undefined : city.id === selected}
+            onClick={decorative ? undefined : () => onSelect?.(city.id)}
+            onKeyDown={
+              decorative
+                ? undefined
+                : (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      onSelect?.(city.id);
+                    }
                   }
-                }
-          }
-        >
-          {!decorative && (
-            <title>{`${city.name} · ${cityProducts[city.id]?.length || 0} 份产品资料 · 点击查看`}</title>
-          )}
-        </path>
-      ))}
+            }
+          >
+            {!decorative && <title>{`${city.name} · ${details}`}</title>}
+          </path>
+        );
+      })}
       <g className="geo-network" aria-hidden="true">
-        {cities
-          .filter((c) => cityProducts[c.id] && c.id !== '370100')
-          .map((c) => (
-            <path
-              key={c.id}
-              d={`M${cities[0].position.join(',')} Q${(cities[0].position[0] + c.position[0]) / 2},${Math.min(cities[0].position[1], c.position[1]) - 30} ${c.position.join(',')}`}
-            />
-          ))}
+        {!atlas &&
+          cities
+            .filter((c) => cityProducts[c.id] && c.id !== '370100')
+            .map((c) => (
+              <path
+                key={c.id}
+                d={`M${cities[0].position.join(',')} Q${(cities[0].position[0] + c.position[0]) / 2},${Math.min(cities[0].position[1], c.position[1]) - 30} ${c.position.join(',')}`}
+              />
+            ))}
       </g>
       <g className="city-labels" aria-hidden="true">
         {cities.map((c) => (
